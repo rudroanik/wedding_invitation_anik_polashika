@@ -108,10 +108,15 @@ a{color:inherit}
 .seal:hover{background:rgba(58,18,8,.8)}
 .gate__more{display:inline-flex;align-items:center;gap:8px;min-height:48px;color:#fbf3e3;text-decoration:none;font:500 16px var(--text);animation:rise 1.4s var(--ease) both .9s}
 @keyframes rise{from{opacity:0;translate:0 10px}}
-.tree{position:absolute;z-index:3;bottom:104px;height:min(66%,620px);aspect-ratio:460/700;transform-origin:50% 100%;transition:transform 1.8s var(--ease);pointer-events:none}
+.tree{position:absolute;z-index:3;bottom:100px;height:min(33%,330px);aspect-ratio:520/790;transform-origin:50% 100%;transition:transform 1.8s var(--ease);pointer-events:none}
 .lf{transform-box:view-box;transform-origin:0 0;animation:leafWind 3.6s ease-in-out infinite;animation-delay:calc(var(--i) * -.8s)}
 @keyframes leafWind{0%,100%{rotate:calc(var(--a) * -.6)}28%{rotate:var(--a)}52%{rotate:calc(var(--a) * -.3)}76%{rotate:calc(var(--a) * .7)}}
-.tree svg{width:100%;height:100%;transform-origin:50% 100%;animation:sway 7s ease-in-out infinite}
+.kola{position:relative;width:100%;height:100%;transform-origin:50% 100%;animation:sway 7s ease-in-out infinite}
+.kola img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.kola__c{transform-origin:50% 53%;animation:kolaCrown 4.6s ease-in-out infinite}
+.tree--r .kola__c{animation-delay:-2s}
+@keyframes kolaCrown{0%,100%{transform:rotate(-2.4deg) skewX(-.6deg)}50%{transform:rotate(2.8deg) skewX(.8deg)}}
+@media (prefers-reduced-motion:reduce){.kola,.kola__c{animation:none}}
 .gate__drops{position:absolute;left:0;right:0;top:54px;z-index:7;pointer-events:none;display:flex;justify-content:center;align-items:center;gap:14px}
 .fota{width:15px;height:15px;border-radius:50%;animation:fotaIn .8s cubic-bezier(.3,1.6,.5,1) var(--d) both,fotaGlow 3.2s ease-in-out calc(var(--d) + .8s) infinite}
 .fota--y{background:radial-gradient(circle at 38% 32%,#ffe68a,#f2b705 58%,#c98a00);box-shadow:0 1px 3px rgba(120,70,0,.45),inset 0 0 0 1px rgba(150,95,0,.25)}
@@ -123,10 +128,10 @@ a{color:inherit}
 .gate__alp--a{width:min(130%,560px);aspect-ratio:1;left:50%;top:34%;translate:-50% -50%}
 .gate__alp--b{width:min(90%,380px);aspect-ratio:1;left:50%;bottom:-12%;translate:-50% 0;animation-direction:reverse;opacity:.1}
 @keyframes alpSpin{to{rotate:360deg}}
-.gate__card>.tree{z-index:6}
-.tree--l{left:12px;translate:-33% 0}
-.tree--r{right:12px;translate:33% 0}
-.tree--r svg{animation-delay:-3s;scale:-1 1}
+.gate__card>.tree{z-index:4}
+.tree--l{left:0;translate:-30% 0}
+.tree--r{right:0;translate:30% 0}
+.tree--r .kola{animation-delay:-3s;scale:-1 1}
 .is-sealed .tree--l{transform:translateX(10px) rotate(2deg)}
 .is-sealed .tree--r{transform:translateX(-10px) rotate(-2deg)}
 .gate.is-open .tree--l{transform:translateX(-3px) rotate(-1deg)}
@@ -242,17 +247,17 @@ a{color:inherit}
 .scene__couple{position:relative;z-index:2;width:min(78%,330px,calc(19svh * 1.6));height:auto;margin-bottom:-9px}
 .scene__photo{position:relative;z-index:2;display:block;width:auto;height:clamp(170px,27svh,260px);margin-bottom:-9px;transform:scaleX(-1)}
 .scene__floor{width:100%;height:clamp(40px,6svh,60px);background:repeating-linear-gradient(90deg,rgba(0,0,0,.1) 0 2px,transparent 2px 56px),#8a4b2e;border-top:3px solid #5f2f1b}
-.tree--s{bottom:clamp(40px,6svh,60px);height:min(62%,520px);z-index:1;opacity:.96}
-.tree--s.tree--l{left:6px;translate:-36% 0}
-.tree--s.tree--r{right:6px;translate:36% 0}
+.tree--s{bottom:clamp(40px,6svh,60px);height:min(40%,380px);aspect-ratio:520/790;z-index:1;opacity:.96}
+.tree--s.tree--l{left:0;translate:-34% 0}
+.tree--s.tree--r{right:0;translate:34% 0}
 .close__text{margin-top:10px;max-width:32ch;font:400 clamp(16px,4.3vw,18px)/1.8 var(--text);color:#f6e7c6}
 .close__names{margin-top:clamp(10px,2svh,20px);font:400 clamp(38px,11vw,58px)/1.2 var(--display);color:var(--gold-xl)}
 .close__names i{font-style:normal;font-size:.4em;color:#f09a8c;margin-inline:.2em}
 .close__date{margin-top:2px;font-size:15.5px;color:#f3dfb2}
 .close__actions{margin-top:clamp(14px,2.6svh,24px);display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .sec--close .petal{--c:#e3c27a}
-.sec--close .tree--s{height:min(40%,380px)}
-.sec--close .tree--s.tree--l{translate:-42% 0}.sec--close .tree--s.tree--r{translate:42% 0}
+.sec--close .tree--s{height:min(30%,280px)}
+.sec--close .tree--s.tree--l{translate:-38% 0}.sec--close .tree--s.tree--r{translate:38% 0}
 
 /* location */
 .places{width:100%;display:grid;gap:30px}
