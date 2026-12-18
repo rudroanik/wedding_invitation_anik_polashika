@@ -1,0 +1,19 @@
+.DS_Store
+.idea/
+*.iml
+# editor / AI tooling folders
+.claude/
+.agents/
+.codex/
+.kiro/
+openspec/
+# design-tool runtime files
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/config.local.json
+.impeccable/hook.cache.json
+# full-size originals (the site uses the resized copies in assets/photos/)
+assets/bor.JPG
+assets/bride.jpeg
+assets/last.jpeg
+assets/hindu symble.png

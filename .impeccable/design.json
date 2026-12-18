@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-18T04:21:06Z",
+  "title": "Design System: শুভ বিবাহ",
+  "extensions": {
+    "shadows": [
+      {
+        "name": "event-card",
+        "value": "0 26px 46px -32px rgba(90,12,22,.55)",
+        "purpose": "Soft lift for event cards on ivory."
+      },
+      {
+        "name": "gamcha-trim",
+        "value": "repeating red/white 8px stripes",
+        "purpose": "Edge trim on bar, event headers and section bands."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.22,.8,.2,1)",
+        "purpose": "All UI transitions and the gate opening."
+      },
+      {
+        "name": "gate-open",
+        "value": "1.8s",
+        "purpose": "Banana trees swing apart when the invitation opens."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tablet",
+        "value": "760px"
+      },
+      {
+        "name": "desktop",
+        "value": "900px"
+      }
+    ]
+  },
+  "components": [],
+  "narrative": {
+    "northStar": "The Banana-Tree Gate",
+    "overview": "A Bengali folk-style opening scene (terracotta border, arched rajbari window with names plaque, banana trees in pots, seated couple) opens onto an ivory and maroon scrolling invitation trimmed with red-and-white gamcha checks."
+  }
+}

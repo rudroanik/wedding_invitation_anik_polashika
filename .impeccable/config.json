@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-18T03:52:14.181Z",
+        "reason": "User brief pins warm ivory/cream as the background colour (maroon, ivory, gold palette)."
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "css/styles.css"
+        ],
+        "createdAt": "2026-12-18T04:21:05.560Z",
+        "reason": "Gamcha trim strips run along the bottom edge of the top bar and event-card header; they are decorative pattern bands, not side accent borders."
+      }
+    ]
+  }
+}
