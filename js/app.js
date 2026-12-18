@@ -484,6 +484,13 @@
     wrap.addEventListener('click', play);
   })();
 
+  /* ───── তিন ফোঁটা: the three dots (holud, sindoor, holud) a Hindu family puts at the top of an invitation ───── */
+  (() => {
+    const host = $('#gateDrops');
+    if (!host) return;
+    host.innerHTML = ['y', 'r', 'y'].map((c, i) => `<i class="fota fota--${c}" style="--d:${(.6 + i * .35).toFixed(2)}s"></i>`).join('');
+  })();
+
   /* ───── Names plaque: two shutter doors (janala) open to reveal অনিক ও পলাশিকা ───── */
   (() => {
     const pl = $('#gateNames');

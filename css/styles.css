@@ -93,10 +93,10 @@ a{color:inherit}
 .win__art,.win__wreath{position:absolute;inset:0;width:100%;height:100%}
 .win__art{z-index:1}
 .win__wreath{overflow:visible;z-index:4}
-.plaque{position:absolute;z-index:5;left:23.4%;right:23.4%;top:50.5%;bottom:3%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fbf3e3;border:2px solid #6b3524;border-radius:999px 999px 6px 6px;outline:1.5px dotted rgba(107,53,36,.7);outline-offset:-7px;font:400 calc(var(--w) * .145)/1.08 var(--display);color:var(--maroon-700);padding-top:4%}
+.plaque{position:absolute;z-index:8;left:23.4%;right:23.4%;top:50.5%;bottom:3%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fbf3e3;border:2px solid #6b3524;border-radius:999px 999px 6px 6px;outline:1.5px dotted rgba(107,53,36,.7);outline-offset:-7px;font:400 calc(var(--w) * .145)/1.08 var(--display);color:var(--maroon-700);padding-top:4%}
 .names__and{font-size:.46em;line-height:1.1;color:var(--red)}
 .gate__bless{position:relative;z-index:4;max-width:34ch;margin-top:clamp(6px,1.4svh,14px);padding:0 18px;font:400 clamp(14px,3.7vw,16px)/1.6 var(--text);color:#4a2218}
-.gate__date{position:relative;z-index:4;margin-top:clamp(4px,1svh,10px);font:500 clamp(15px,4vw,17.5px)/1.55 var(--text);color:var(--maroon-700)}
+.gate__date{position:relative;z-index:8;margin-top:clamp(4px,1svh,10px);font:500 clamp(15px,4vw,17.5px)/1.55 var(--text);color:var(--maroon-700)}
 .couple-wrap{position:relative;z-index:5;width:min(92%,400px,calc(25svh * 1.6));margin-top:clamp(4px,1.2svh,12px);margin-bottom:-9px;cursor:pointer}
 .scene-couple{display:block;width:100%;height:auto}
 .malabodol{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
@@ -108,6 +108,18 @@ a{color:inherit}
 @keyframes rise{from{opacity:0;translate:0 10px}}
 .tree{position:absolute;z-index:3;bottom:104px;height:min(66%,620px);aspect-ratio:460/700;transform-origin:50% 100%;transition:transform 1.8s var(--ease);pointer-events:none}
 .tree svg{width:100%;height:100%;transform-origin:50% 100%;animation:sway 7s ease-in-out infinite}
+.gate__drops{position:absolute;left:0;right:0;top:54px;z-index:7;pointer-events:none;display:flex;justify-content:center;align-items:center;gap:14px}
+.fota{width:15px;height:15px;border-radius:50%;animation:fotaIn .8s cubic-bezier(.3,1.6,.5,1) var(--d) both,fotaGlow 3.2s ease-in-out calc(var(--d) + .8s) infinite}
+.fota--y{background:radial-gradient(circle at 38% 32%,#ffe68a,#f2b705 58%,#c98a00);box-shadow:0 1px 3px rgba(120,70,0,.45),inset 0 0 0 1px rgba(150,95,0,.25)}
+.fota--r{width:19px;height:19px;background:radial-gradient(circle at 38% 32%,#ef5a45,#c9291f 60%,#8a0f12);box-shadow:0 1px 3px rgba(80,0,0,.5),inset 0 0 0 1px rgba(90,0,0,.25)}
+@keyframes fotaIn{from{opacity:0;transform:scale(0)}}
+@keyframes fotaGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.18) saturate(1.15)}}
+.invocation{margin-top:clamp(20px,3svh,28px)}
+.gate__alp{position:absolute;z-index:-1;pointer-events:none;color:#7d2e22;opacity:.13;--alp-dot:#c9291f;animation:alpSpin 80s linear infinite}
+.gate__alp--a{width:min(130%,560px);aspect-ratio:1;left:50%;top:34%;translate:-50% -50%}
+.gate__alp--b{width:min(90%,380px);aspect-ratio:1;left:50%;bottom:-12%;translate:-50% 0;animation-direction:reverse;opacity:.1}
+@keyframes alpSpin{to{rotate:360deg}}
+.gate__card>.tree{z-index:6}
 .tree--l{left:12px;translate:-33% 0}
 .tree--r{right:12px;translate:33% 0}
 .tree--r svg{animation-delay:-3s;scale:-1 1}
@@ -470,9 +482,16 @@ html,body{height:100%;overflow:hidden;scroll-behavior:auto}
 /* রাজকীয় চিঠি: folded letter that opens in three panels */
 .letter.is-folded{position:absolute;left:-9999px;top:0;opacity:0;pointer-events:none}
 .lfold{position:relative;width:100%;perspective:1800px;cursor:pointer;z-index:2}
-.lf{position:absolute;left:0;width:100%;transform-style:preserve-3d;transition:transform 1.25s cubic-bezier(.6,.05,.25,1)}
+.lf{position:absolute;left:0;width:100%;-webkit-transform-style:preserve-3d;transform-style:preserve-3d;transition:transform 1.25s cubic-bezier(.6,.05,.25,1)}
 .lf__f,.lf__b{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .lf__b{transform:rotateX(180deg);display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(0,0,0,.1),transparent 45%),#f1e4c6;border:3px solid #7d2e22;box-shadow:inset 0 0 0 7px #f1e4c6,inset 0 0 0 8.5px rgba(125,46,34,.55),0 14px 26px -12px rgba(0,0,0,.6);color:#7d2e22}
+/* Mobile browsers let a flipped panel's text bleed through its back, so each face is also switched by visibility at the half-turn. */
+.lf--top .lf__f,.lf--bot .lf__f{visibility:hidden;transition:visibility 0s .62s}
+.lfold.is-open .lf--bot .lf__f{visibility:visible}
+.lfold.is-open .lf--top .lf__f{visibility:visible;transition-delay:1.42s}
+.lfold.is-open .lf--bot .lf__b{visibility:hidden;transition:visibility 0s .62s}
+.lfold.is-open .lf--top .lf__b{visibility:hidden;transition:visibility 0s 1.42s}
+.lfold.no-anim .lf__f,.lfold.no-anim .lf__b{transition:none!important}
 .lf--mid{z-index:1}
 .lf--top{z-index:2;transform-origin:50% 100%;transform:rotateX(-180deg)}
 .lf--bot{z-index:0;transform-origin:50% 0;transform:rotateX(-180deg)}
