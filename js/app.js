@@ -6,7 +6,7 @@
   const get = (o, p) => p.split('.').reduce((a, k) => (a == null ? a : a[k]), o);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const bn = (x) => String(x).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]);
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduced = false; // animations always on (see css: motion preferences)
   const rand = (a, b) => a + Math.random() * (b - a);
   const html = document.documentElement;
   const NS = 'http://www.w3.org/2000/svg';
