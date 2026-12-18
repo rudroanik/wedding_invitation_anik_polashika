@@ -88,12 +88,15 @@
   const trees = `${treeAt(-12)}<g transform="translate(360 0) scale(-1 1)">${treeAt(-12)}</g>`;
   // লাজহোম: the couple, groom behind the bride in dhuti-panjabi and saree, offer khoi (puffed rice) into the sacred fire together
   const khoi = (x, y, dx, d) => `<circle class="khoi" cx="${x}" cy="${y}" r="1.7" fill="#fffaf0" style="--dx:${dx}px;--dy:${112 - y}px;--d:${d}s"/>`;
+  // zari motifs scattered over the bride's saree, and a zig-zag for its border
+  const butis = [[-8, -46], [2, -48], [9, -45], [-5, -38], [5, -39], [-10, -30], [0, -31], [9, -29], [-6, -22], [4, -22], [-10, -15], [9, -16]].map(([x, y]) => `<path d="M${x} ${y - 2.2}L${x + 1.3} ${y}L${x} ${y + 2.2}L${x - 1.3} ${y}Z" fill="#f2c24a" opacity=".9"/><circle cx="${x}" cy="${y}" r=".5" fill="#9c101c"/>`).join('');
+  const zig = 'M-15 -9.4' + Array.from({ length: 9 }, (_, i) => `l3.33 ${i % 2 ? 3 : -3}`).join('');
   const homa = `
       <defs>
         <linearGradient id="gSkin" x1="0" x2="1"><stop offset="0" stop-color="#e3b087"/><stop offset="1" stop-color="#c98f63"/></linearGradient>
         <linearGradient id="gPanj" x1="0" x2="1"><stop offset="0" stop-color="#f9e9b4"/><stop offset=".55" stop-color="#f3dd9a"/><stop offset="1" stop-color="#d9bb6c"/></linearGradient>
         <linearGradient id="gDhuti" x1="0" x2="1"><stop offset="0" stop-color="#fffdf6"/><stop offset=".6" stop-color="#f4ecd8"/><stop offset="1" stop-color="#d9ccae"/></linearGradient>
-        <linearGradient id="gSaree" x1="0" x2="1"><stop offset="0" stop-color="#e0262f"/><stop offset=".55" stop-color="#c4161f"/><stop offset="1" stop-color="#8e0f1c"/></linearGradient>
+        <linearGradient id="gSaree" x1="0" x2="1"><stop offset="0" stop-color="#ee3540"/><stop offset=".3" stop-color="#c4161f"/><stop offset=".62" stop-color="#9c101c"/><stop offset="1" stop-color="#cf1e2b"/></linearGradient>
       </defs>
       <g class="kula-base">
         <ellipse cx="156" cy="132" rx="51" ry="8.5" fill="#6e4418"/>
@@ -120,18 +123,22 @@
         <path d="M-4.4 -95.2Q-2.6 -96.4 -1 -95.4M1.4 -95.4Q3 -96.4 4.6 -95.2" fill="none" stroke="#23140f" stroke-width=".8"/>
         <ellipse cx="-2.6" cy="-93.4" rx="1.2" ry=".75" fill="#fff"/><ellipse cx="2.8" cy="-93.4" rx="1.2" ry=".75" fill="#fff"/><circle cx="-2.3" cy="-93.4" r=".6" fill="#23140f"/><circle cx="3.1" cy="-93.4" r=".6" fill="#23140f"/>
         <path d="M.4 -93Q1.5 -90.4 .2 -89.8" fill="none" stroke="#a8693f" stroke-width=".7"/>
-        <path d="M-2.6 -87.6Q.2 -89 3 -87.6" fill="none" stroke="#23140f" stroke-width=".9" stroke-linecap="round"/><path d="M-1.6 -86.4Q.2 -85.4 2 -86.4" fill="none" stroke="#8a3a2a" stroke-width="1" stroke-linecap="round"/>
+        <path d="M-1.6 -86.4Q.2 -85.4 2 -86.4" fill="none" stroke="#8a3a2a" stroke-width="1" stroke-linecap="round"/>
         <circle cx="0" cy="-97.6" r=".7" fill="#e8c35a"/><ellipse cx="-3.6" cy="-89.6" rx="1.6" ry=".9" fill="#d9776a" opacity=".35"/><ellipse cx="4" cy="-89.6" rx="1.6" ry=".9" fill="#d9776a" opacity=".35"/>
       </g>
       <g transform="translate(166 128)">
         <ellipse cx="2" rx="24" ry="3.5" fill="#000" opacity=".28"/>
-        <path d="M-11 -52H12Q18 -28 17 -3H-17Q-18 -28 -11 -52Z" fill="url(#gSaree)" stroke="#7a0e16" stroke-width=".9"/>
-        <path d="M-5 -50Q-7 -28 -9 -5M1 -50Q1 -28 0 -5M7 -50Q9 -28 11 -5" fill="none" stroke="#9c101c" stroke-width=".9"/>
-        <path d="M-17 -6.5H17M-17.4 -10H17.4" stroke="#e8b83a" stroke-width="2.2"/><path d="M-17 -12.6H17" stroke="#f6e2a0" stroke-width=".8"/>
+        <path d="M-12 -74L-19 -30L-8 -26L-8 -60Z" fill="#8e0f1c" stroke="#5a0a12" stroke-width=".8"/><path d="M-19 -30L-8 -26" stroke="#f2c24a" stroke-width="2.6"/><path d="M-16 -50l2 -3 2 3 -2 3zM-14 -40l2 -3 2 3 -2 3z" fill="#f2c24a" opacity=".85"/>
+        <path d="M-10 -54H11Q16 -28 15 -3H-15Q-16 -28 -10 -54Z" fill="url(#gSaree)" stroke="#7a0e16" stroke-width=".9"/>
+        ${butis}
+        <path d="M-3.4 -54H5.4L10 -4H-8Z" fill="#a3101e" opacity=".55"/><path d="M-1 -54L-3.6 -5M1.6 -54L1.6 -5M4.2 -54L6.6 -5" fill="none" stroke="#f08090" stroke-width=".7" opacity=".7"/><path d="M-2.2 -54L-5 -5M3 -54L4.2 -5" fill="none" stroke="#6a0a14" stroke-width=".6"/>
+        <path d="M-15 -14H15V-4H-15Z" fill="#7a0e16"/><path d="M-15 -14H15M-15 -4H15" stroke="#f2c24a" stroke-width="1.8"/><path d="${zig}" fill="none" stroke="#f2c24a" stroke-width="1.1" transform="translate(0 3.2)"/><path d="M-15 -16H15" stroke="#f6e2a0" stroke-width=".8"/>
         <path d="M-12 -4Q-6 -7 -2 -4Q-3 -1 -8 -1Q-13 -1 -12 -4ZM3 -4Q8 -7 13 -4Q14 -1 8 -1Q3 -1 3 -4Z" fill="#e8b83a"/>
-        <path d="M-10 -52L-11 -73Q0 -78 11 -73L10 -52Z" fill="#7d0f18" stroke="#5a0a12" stroke-width=".8"/><path d="M-6 -74Q0 -68 6 -74" fill="none" stroke="#e8b83a" stroke-width="1.2"/>
-        <path d="M-12 -75Q-8 -80 -3 -78L14 -52L9 -47Z" fill="#c4161f" stroke="#8e0f1c" stroke-width=".8"/><path d="M-12 -75L9 -47" stroke="#e8b83a" stroke-width="2"/>
-        <path d="M-12 -75L-17 -38L-9 -36L-8 -62Z" fill="#b3141f" stroke="#7a0e16" stroke-width=".8"/><path d="M-17 -38L-9 -36" stroke="#e8b83a" stroke-width="2"/>
+        <path d="M-10.4 -56H11.2" stroke="#f2c24a" stroke-width="2.4"/><path d="M-9 -55.8h1.6M-5 -55.8h1.6M-1 -55.8h1.6M3 -55.8h1.6M7 -55.8h1.6" stroke="#9c101c" stroke-width="1.2"/>
+        <path d="M-9.6 -60H10.4L10.8 -56H-10Z" fill="#d6a077"/><circle cx="1" cy="-57.6" r=".6" fill="#a8693f"/>
+        <path d="M-10 -60L-11 -73Q0 -78 11 -73L10.4 -60Z" fill="#e8b83a" stroke="#a87a14" stroke-width=".8"/><path d="M-7 -73.6Q0 -66 7 -73.6" fill="none" stroke="#9c101c" stroke-width="1.4"/><path d="M-6 -73Q0 -67.4 6 -73" fill="none" stroke="#fff3c8" stroke-width=".6"/><path d="M-9.8 -63H10.2" stroke="#a87a14" stroke-width=".8"/>
+        <path d="M-12 -75Q-8 -81 -2 -78L14 -57L8 -50Z" fill="#c4161f" stroke="#8e0f1c" stroke-width=".8"/><path d="M-12 -75L8 -50" stroke="#f2c24a" stroke-width="2.6"/><path d="M-2 -78L14 -57" stroke="#f2c24a" stroke-width="1.6"/>
+        <path d="M-6 -73l1.8 2.4 -1.8 2.4 -1.8 -2.4zM-1 -67l1.8 2.4 -1.8 2.4 -1.8 -2.4zM4 -61l1.8 2.4 -1.8 2.4 -1.8 -2.4z" fill="#f6dc88" transform="translate(1.6 .8)"/>
         <path d="M-3.2 -80H3.2V-75H-3.2Z" fill="#c98f63"/><path d="M-5.6 -76Q0 -70 5.6 -76" fill="none" stroke="#ffd36a" stroke-width="1.1"/><circle cx="0" cy="-71.6" r="1.1" fill="#d11a2a" stroke="#ffd36a" stroke-width=".5"/>
         <ellipse cx="0" cy="-87" rx="6.2" ry="7.4" fill="url(#gSkin)"/>
         <path d="M-10.6 -76C-13.5 -103 13.5 -103 10.6 -76L8.4 -76C9.4 -96 -9.4 -96 -8.4 -76Z" fill="#d11a2a" stroke="#8e0f1c" stroke-width=".8"/><path d="M-8 -78C-9 -90 -5 -95.4 0 -95.4C5 -95.4 9 -90 8 -78" fill="none" stroke="#e8b83a" stroke-width="1.3"/>
@@ -455,7 +462,7 @@
     musicBtn.title = p ? M.on : M.off;
   }
   function makeAudio() {
-    audio = new Audio(M.src); audio.loop = true; audio.preload = 'metadata'; audio.volume = (M.volume ?? 70) / 100;
+    audio = new Audio(M.src); audio.loop = true; audio.preload = 'auto'; audio.volume = (M.volume ?? 70) / 100;
     audio.addEventListener('pause', () => setPlaying(false));
     audio.addEventListener('playing', () => { setPlaying(true); musicBtn.classList.remove('needs-tap'); });
     audio.addEventListener('error', () => { console.error('Music file could not be loaded:', M.src); musicBtn.classList.add('needs-tap'); });
@@ -494,10 +501,15 @@
   // Browsers block sound until the guest touches the page, so try at load and again on the very first touch/key anywhere.
   if (hasMusic) {
     playMusic();
-    const firstGesture = () => { if (!userPaused && !playing) playMusic(); };
-    ['pointerdown', 'touchstart', 'keydown'].forEach((t) => document.addEventListener(t, firstGesture, { once: true, passive: true }));
+    // Phones only allow sound after a completed tap (touchend/click), not on touchstart, so keep listening until it plays.
+    const evs = ['click', 'touchend', 'pointerup', 'keydown'];
+    const firstGesture = () => {
+      if (playing) { evs.forEach((t) => document.removeEventListener(t, firstGesture)); return; }
+      if (!userPaused) playMusic();
+    };
+    evs.forEach((t) => document.addEventListener(t, firstGesture, { passive: true }));
   }
-  document.addEventListener('pointerdown', () => { if (opened && wantPlay && !playing && !userPaused) playMusic(); }, { passive: true });
+  ['touchend', 'click'].forEach((t) => document.addEventListener(t, () => { if (opened && wantPlay && !playing && !userPaused) playMusic(); }, { passive: true }));
 
   /* ───── Pager: previous / next with animated page turns ───── */
   const pages = $$('.page');
