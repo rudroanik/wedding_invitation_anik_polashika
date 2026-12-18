@@ -108,7 +108,7 @@ a{color:inherit}
 .seal:hover{background:rgba(58,18,8,.8)}
 .gate__more{display:inline-flex;align-items:center;gap:8px;min-height:48px;color:#fbf3e3;text-decoration:none;font:500 16px var(--text);animation:rise 1.4s var(--ease) both .9s}
 @keyframes rise{from{opacity:0;translate:0 10px}}
-.tree{position:absolute;z-index:3;bottom:150px;height:min(22%,220px);aspect-ratio:520/790;transform-origin:50% 100%;transition:transform 1.8s var(--ease);pointer-events:none}
+.tree{position:absolute;z-index:3;bottom:140px;height:min(22%,220px);aspect-ratio:520/790;transform-origin:50% 100%;transition:transform 1.8s var(--ease);pointer-events:none}
 .lf{transform-box:view-box;transform-origin:0 0;animation:leafWind 3.6s ease-in-out infinite;animation-delay:calc(var(--i) * -.8s)}
 @keyframes leafWind{0%,100%{rotate:calc(var(--a) * -.6)}28%{rotate:var(--a)}52%{rotate:calc(var(--a) * -.3)}76%{rotate:calc(var(--a) * .7)}}
 .kola{position:relative;width:100%;height:100%;transform-origin:50% 100%}
