@@ -297,7 +297,7 @@ html,body{height:100%;overflow:hidden;scroll-behavior:auto}
 .dot.is-on i{width:22px;background:var(--gold-l)}
 @media (max-width:420px){.pnav__btn{min-width:80px;padding:0 14px}.dot{padding:0 2px}}
 
-.music{position:fixed;z-index:35;right:max(12px,env(safe-area-inset-right));top:calc(12px + var(--safe-t));width:44px;height:44px;display:flex;align-items:center;justify-content:center;padding:0;border-radius:50%;border:1px solid rgba(227,194,122,.7);background:rgba(46,5,10,.85);color:var(--gold-l);animation:rise .8s var(--ease) both}
+.music{position:fixed;z-index:60;right:max(12px,env(safe-area-inset-right));top:calc(12px + var(--safe-t));width:44px;height:44px;display:flex;align-items:center;justify-content:center;padding:0;border-radius:50%;border:1px solid rgba(227,194,122,.7);background:rgba(46,5,10,.85);color:var(--gold-l);animation:rise .8s var(--ease) both}
 .music__eq{display:none;align-items:flex-end;gap:2px;height:16px}
 .music__eq i{width:3px;height:6px;background:currentColor;border-radius:2px;animation:eq .8s ease-in-out infinite alternate}
 .music__eq i:nth-child(2){animation-delay:-.3s}.music__eq i:nth-child(3){animation-delay:-.6s}

@@ -506,10 +506,12 @@
   // If the browser blocked sound on the first tap, try again on the next tap anywhere (unless the guest paused it).
   // Browsers block sound until the guest touches the page, so try at load and again on the very first touch/key anywhere.
   if (hasMusic) {
+    musicBtn.hidden = false; // visible on the gate too, as a manual fallback
     playMusic(true);
     // Phones only allow sound after a completed tap (touchend/click), not on touchstart, so keep listening until it plays.
-    const evs = ['click', 'touchend', 'pointerup', 'keydown'];
-    const firstGesture = () => {
+    const evs = ['pointerdown', 'touchstart', 'click', 'touchend', 'pointerup', 'keydown'];
+    const firstGesture = (ev) => {
+      if (ev && ev.target && ev.target.closest && ev.target.closest('#musicBtn')) return; // the button handles itself
       if (playing) { evs.forEach((t) => document.removeEventListener(t, firstGesture)); return; }
       if (!userPaused) playMusic();
     };
