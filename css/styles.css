@@ -117,7 +117,6 @@ a{color:inherit}
 .kola__s:nth-of-type(odd){--a:2.6deg}.kola__s:nth-of-type(even){--a:-2.2deg}
 .tree--r .kola__s{animation-delay:calc(var(--i)*-.9s - 1.7s)}
 @keyframes kolaLeaf{0%,100%{transform:rotate(calc(var(--a,2deg) * -1))}50%{transform:rotate(var(--a,2deg))}}
-@media (prefers-reduced-motion:reduce){.kola__s{animation:none}}
 .gate__drops{position:absolute;left:0;right:0;top:54px;z-index:7;pointer-events:none;display:flex;justify-content:center;align-items:center;gap:14px}
 .fota{width:15px;height:15px;border-radius:50%;animation:fotaIn .8s cubic-bezier(.3,1.6,.5,1) var(--d) both,fotaGlow 3.2s ease-in-out calc(var(--d) + .8s) infinite}
 .fota--y{background:radial-gradient(circle at 38% 32%,#ffe68a,#f2b705 58%,#c98a00);box-shadow:0 1px 3px rgba(120,70,0,.45),inset 0 0 0 1px rgba(150,95,0,.25)}
@@ -313,7 +312,6 @@ html,body{height:100%;overflow:hidden;scroll-behavior:auto}
 @keyframes titleShine{0%,100%{background-position:100% 0}50%{background-position:0 0}}
 .gate__title::before,.gate__title::after{content:"";flex:none;width:clamp(30px,10vw,54px);height:12px;-webkit-text-fill-color:initial;background:radial-gradient(circle at 50% 50%,#c9291f 0 3px,transparent 3.6px) 100% 50%/12px 12px no-repeat,linear-gradient(90deg,transparent,#b8862e 70%) 0 50%/calc(100% - 12px) 2px no-repeat}
 .gate__title::after{transform:scaleX(-1)}
-@media (prefers-reduced-motion:reduce){.gate__title{animation:none;background-position:50% 0}}
 /* flower rain when the invitation opens */
 .rain{position:fixed;inset:0;z-index:70;pointer-events:none;overflow:hidden}
 .fl{position:absolute;top:-40px;left:var(--x);width:var(--s);height:var(--s);will-change:transform;animation:flFall var(--t) cubic-bezier(.35,.1,.65,1) var(--w) both}
@@ -696,7 +694,6 @@ html,body{height:100%;overflow:hidden;scroll-behavior:auto}
 @keyframes cpBride{0%,18%{transform:none}32%,70%{transform:rotate(2.4deg)}84%,100%{transform:none}}
 @keyframes cpGroom{0%,26%{transform:none}38%{transform:rotate(-2.4deg)}46%{transform:rotate(-2.4deg) translateY(1.4%)}54%{transform:rotate(-2.4deg)}70%{transform:rotate(-2.4deg)}84%,100%{transform:none}}
 @keyframes cpHeart{0%,32%{opacity:0;transform:translateY(0) scale(.5)}40%{opacity:1}62%,100%{opacity:0;transform:translateY(-130%) scale(1.15)}}
-@media (prefers-reduced-motion:reduce){.cp__leaf,.cp__eyes,.cp__bride,.cp__groom,.cp__hearts i{animation:none!important}}
 
 /* shining names on the gate plaque */
 .plaque .names__a,.plaque .names__b,.plaque .names__and{display:inline-block;padding:.14em .2em .2em;margin:-.14em -.2em -.2em}
@@ -704,4 +701,3 @@ html,body{height:100%;overflow:hidden;scroll-behavior:auto}
 .plaque.is-open .names__a,.plaque.is-open .names__and,.plaque.is-open .names__b{animation:nameShine 4.2s ease-in-out 2.2s infinite}
 .plaque.is-open .names__and{animation-delay:2.55s}.plaque.is-open .names__b{animation-delay:2.9s}
 @keyframes nameShine{0%{background-position:100% 0}55%,100%{background-position:0 0}}
-@media (prefers-reduced-motion:reduce){.plaque .names__a,.plaque .names__b,.plaque .names__and{animation:none!important;background-position:50% 0}}
