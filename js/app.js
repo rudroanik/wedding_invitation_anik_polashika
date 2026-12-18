@@ -86,14 +86,85 @@
   const L = W.events.labels;
   const treeAt = (x) => `<svg x="${x}" y="-40" width="125" height="190" viewBox="-20 0 460 700" overflow="hidden"><use class="btree" href="#btree"/></svg>`;
   const trees = `${treeAt(-12)}<g transform="translate(360 0) scale(-1 1)">${treeAt(-12)}</g>`;
+  // লাজহোম: the couple, groom behind the bride in dhuti-panjabi and saree, offer khoi (puffed rice) into the sacred fire together
+  const khoi = (x, y, dx, d) => `<circle class="khoi" cx="${x}" cy="${y}" r="1.7" fill="#fffaf0" style="--dx:${dx}px;--dy:${112 - y}px;--d:${d}s"/>`;
+  const homa = `
+      <defs>
+        <linearGradient id="gSkin" x1="0" x2="1"><stop offset="0" stop-color="#e3b087"/><stop offset="1" stop-color="#c98f63"/></linearGradient>
+        <linearGradient id="gPanj" x1="0" x2="1"><stop offset="0" stop-color="#f9e9b4"/><stop offset=".55" stop-color="#f3dd9a"/><stop offset="1" stop-color="#d9bb6c"/></linearGradient>
+        <linearGradient id="gDhuti" x1="0" x2="1"><stop offset="0" stop-color="#fffdf6"/><stop offset=".6" stop-color="#f4ecd8"/><stop offset="1" stop-color="#d9ccae"/></linearGradient>
+        <linearGradient id="gSaree" x1="0" x2="1"><stop offset="0" stop-color="#e0262f"/><stop offset=".55" stop-color="#c4161f"/><stop offset="1" stop-color="#8e0f1c"/></linearGradient>
+      </defs>
+      <g transform="translate(143 128)">
+        <ellipse cx="2" rx="24" ry="3.5" fill="#000" opacity=".28"/>
+        <path d="M-12 -47H13Q17 -26 16 -4H-16Q-17 -26 -12 -47Z" fill="url(#gDhuti)" stroke="#bfae84" stroke-width=".9"/>
+        <path d="M-5 -45Q-7 -26 -8 -5M1 -45Q1 -26 0 -5M7 -45Q9 -26 10 -5" fill="none" stroke="#cdbf9f" stroke-width=".9"/><path d="M-3 -17L0 -4L5 -17Q1 -13 -3 -17Z" fill="#efe4c8" stroke="#bfae84" stroke-width=".6"/>
+        <path d="M-16 -7H16" stroke="#d9a21c" stroke-width="2.4"/><path d="M-16 -9.6H16" stroke="#b3141f" stroke-width=".9"/>
+        <path d="M-12 -2Q-6 -6 -2 -2Q-2 2 -8 2Q-13 2 -12 -2ZM3 -2Q8 -6 13 -2Q14 2 8 2Q3 2 3 -2Z" fill="#4a2512"/>
+        <path d="M-13 -81Q0 -86 13 -81L16 -34Q0 -30 -16 -34Z" fill="url(#gPanj)" stroke="#b88a2a" stroke-width="1"/>
+        <path d="M0 -82V-31" stroke="#b88a2a" stroke-width=".9"/><circle cx="2.2" cy="-70" r=".9" fill="#a87a14"/><circle cx="2.2" cy="-60" r=".9" fill="#a87a14"/><circle cx="2.2" cy="-50" r=".9" fill="#a87a14"/><circle cx="2.2" cy="-40" r=".9" fill="#a87a14"/>
+        <path d="M-7 -82L0 -75L7 -82V-85H-7Z" fill="#f3dd9a" stroke="#b88a2a" stroke-width=".8"/>
+        <path d="M-14 -80L-17 -74L13 -42L17 -46Z" fill="#b3141f" stroke="#7a0e16" stroke-width=".8"/><path d="M-17 -74L13 -42" stroke="#e8b83a" stroke-width="1.5"/>
+        <path d="M-3.4 -86H3.4V-82H-3.4Z" fill="#c98f63"/>
+        <ellipse cx="-5.9" cy="-93" rx="1.3" ry="2" fill="#c98f63"/><ellipse cx="5.9" cy="-93" rx="1.3" ry="2" fill="#c98f63"/>
+        <ellipse cx="0" cy="-93" rx="5.8" ry="7.4" fill="url(#gSkin)"/>
+        <path d="M-6 -95C-7 -103 7 -103 6 -95C4 -99 -4 -99 -6 -95Z" fill="#23140f"/>
+        <path d="M-7.5 -99L-5 -104Q0 -118 5 -104L7.5 -99Q0 -102 -7.5 -99Z" fill="#fffaf0" stroke="#c9a24a" stroke-width=".9"/><path d="M-6.8 -101Q0 -103.4 6.8 -101" fill="none" stroke="#d9a21c" stroke-width="1"/><circle cy="-113" r="1.5" fill="#d9a21c"/>
+        <path d="M-4.4 -95.2Q-2.6 -96.4 -1 -95.4M1.4 -95.4Q3 -96.4 4.6 -95.2" fill="none" stroke="#23140f" stroke-width=".8"/>
+        <ellipse cx="-2.6" cy="-93.4" rx="1.2" ry=".75" fill="#fff"/><ellipse cx="2.8" cy="-93.4" rx="1.2" ry=".75" fill="#fff"/><circle cx="-2.3" cy="-93.4" r=".6" fill="#23140f"/><circle cx="3.1" cy="-93.4" r=".6" fill="#23140f"/>
+        <path d="M.4 -93Q1.5 -90.4 .2 -89.8" fill="none" stroke="#a8693f" stroke-width=".7"/>
+        <path d="M-2.6 -87.6Q.2 -89 3 -87.6" fill="none" stroke="#23140f" stroke-width=".9" stroke-linecap="round"/><path d="M-1.6 -86.4Q.2 -85.4 2 -86.4" fill="none" stroke="#8a3a2a" stroke-width="1" stroke-linecap="round"/>
+        <circle cx="0" cy="-97.6" r=".7" fill="#e8c35a"/><ellipse cx="-3.6" cy="-89.6" rx="1.6" ry=".9" fill="#d9776a" opacity=".35"/><ellipse cx="4" cy="-89.6" rx="1.6" ry=".9" fill="#d9776a" opacity=".35"/>
+      </g>
+      <g transform="translate(166 128)">
+        <ellipse cx="2" rx="24" ry="3.5" fill="#000" opacity=".28"/>
+        <path d="M-11 -52H12Q18 -28 17 -3H-17Q-18 -28 -11 -52Z" fill="url(#gSaree)" stroke="#7a0e16" stroke-width=".9"/>
+        <path d="M-5 -50Q-7 -28 -9 -5M1 -50Q1 -28 0 -5M7 -50Q9 -28 11 -5" fill="none" stroke="#9c101c" stroke-width=".9"/>
+        <path d="M-17 -6.5H17M-17.4 -10H17.4" stroke="#e8b83a" stroke-width="2.2"/><path d="M-17 -12.6H17" stroke="#f6e2a0" stroke-width=".8"/>
+        <path d="M-12 -4Q-6 -7 -2 -4Q-3 -1 -8 -1Q-13 -1 -12 -4ZM3 -4Q8 -7 13 -4Q14 -1 8 -1Q3 -1 3 -4Z" fill="#e8b83a"/>
+        <path d="M-10 -52L-11 -73Q0 -78 11 -73L10 -52Z" fill="#7d0f18" stroke="#5a0a12" stroke-width=".8"/><path d="M-6 -74Q0 -68 6 -74" fill="none" stroke="#e8b83a" stroke-width="1.2"/>
+        <path d="M-12 -75Q-8 -80 -3 -78L14 -52L9 -47Z" fill="#c4161f" stroke="#8e0f1c" stroke-width=".8"/><path d="M-12 -75L9 -47" stroke="#e8b83a" stroke-width="2"/>
+        <path d="M-12 -75L-17 -38L-9 -36L-8 -62Z" fill="#b3141f" stroke="#7a0e16" stroke-width=".8"/><path d="M-17 -38L-9 -36" stroke="#e8b83a" stroke-width="2"/>
+        <path d="M-3.2 -80H3.2V-75H-3.2Z" fill="#c98f63"/><path d="M-5.6 -76Q0 -70 5.6 -76" fill="none" stroke="#ffd36a" stroke-width="1.1"/><circle cx="0" cy="-71.6" r="1.1" fill="#d11a2a" stroke="#ffd36a" stroke-width=".5"/>
+        <ellipse cx="0" cy="-87" rx="6.2" ry="7.4" fill="url(#gSkin)"/>
+        <path d="M-10.6 -76C-13.5 -103 13.5 -103 10.6 -76L8.4 -76C9.4 -96 -9.4 -96 -8.4 -76Z" fill="#d11a2a" stroke="#8e0f1c" stroke-width=".8"/><path d="M-8 -78C-9 -90 -5 -95.4 0 -95.4C5 -95.4 9 -90 8 -78" fill="none" stroke="#e8b83a" stroke-width="1.3"/>
+        <path d="M-7 -96L-5 -103L-2 -98L0 -105L2 -98L5 -103L7 -96Z" fill="#ffd36a" stroke="#a87a14" stroke-width=".7"/>
+        <path d="M-4.2 -89.2Q-2.6 -90.4 -1 -89.4M1.4 -89.4Q3 -90.4 4.4 -89.2" fill="none" stroke="#23140f" stroke-width=".8"/>
+        <ellipse cx="-2.5" cy="-87.4" rx="1.2" ry=".8" fill="#fff"/><ellipse cx="2.7" cy="-87.4" rx="1.2" ry=".8" fill="#fff"/><circle cx="-2.2" cy="-87.4" r=".6" fill="#23140f"/><circle cx="3" cy="-87.4" r=".6" fill="#23140f"/><path d="M-3.8 -87.4H-1.2M1.4 -87.4H4" stroke="#23140f" stroke-width=".5"/>
+        <path d="M.3 -87Q1.3 -84.6 .2 -84" fill="none" stroke="#a8693f" stroke-width=".7"/><circle cx="1.3" cy="-84.2" r=".7" fill="none" stroke="#ffd36a" stroke-width=".5"/>
+        <path d="M-1.8 -81.4Q.2 -80.2 2.2 -81.4" fill="none" stroke="#a3101e" stroke-width="1.3" stroke-linecap="round"/><circle cx="0" cy="-91.6" r="1" fill="#d11a2a"/>
+        <ellipse cx="-3.5" cy="-83.6" rx="1.6" ry=".9" fill="#d9776a" opacity=".4"/><ellipse cx="4" cy="-83.6" rx="1.6" ry=".9" fill="#d9776a" opacity=".4"/>
+        <circle cx="-5.4" cy="-83" r="1" fill="#ffd36a"/><circle cx="5.4" cy="-83" r="1" fill="#ffd36a"/>
+      </g>
+      <path d="M130 55Q131 78 158 77Q170 77 182 80" fill="none" stroke="#e9d08a" stroke-width="4.6" stroke-linecap="round"/>
+      <path d="M156 52Q167 71 181 76" fill="none" stroke="#f3dd9a" stroke-width="4.6" stroke-linecap="round"/>
+      <path d="M176 56Q180 66 186 75" fill="none" stroke="#c4161f" stroke-width="4.2" stroke-linecap="round"/><path d="M182 72.6L184.4 74.6M180.4 74.2L182.8 76.2" stroke="#ffd36a" stroke-width="1.2" stroke-linecap="round"/>
+      <g transform="translate(196 77) rotate(14)">
+        <path d="M-17 -3H17Q15 9 0 10Q-15 9 -17 -3Z" fill="#d9a85a" stroke="#8a5a24" stroke-width="1.2"/>
+        <path d="M-14 1H14M-12 5H12M-8 -3V9M-2 -3V10M4 -3V10M10 -3V8" stroke="#a87634" stroke-width=".8" opacity=".8"/>
+        <path d="M-17 -3H17" stroke="#8a5a24" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M-14 -3C-13 -8 -9 -9 -7 -6C-5 -11 1 -11 3 -7C6 -10 11 -8 12 -3Z" fill="#fffaf0" stroke="#d8cbb0" stroke-width=".6"/>
+        <circle cx="-8" cy="-6" r="1" fill="#fff"/><circle cx="2" cy="-8" r="1" fill="#fff"/><circle cx="8" cy="-6" r="1" fill="#fff"/>
+      </g>
+      <circle cx="183.4" cy="80.6" r="2.1" fill="#d6a077"/><circle cx="182.4" cy="77.6" r="2.1" fill="#d6a077"/><circle cx="185" cy="78.6" r="1.9" fill="#d6a077"/>
+      <g transform="translate(48 0)">
+        <path d="M150 128H210L205 113H155Z" fill="#8a3b1f" stroke="#4b1b0b" stroke-width="1.4"/><path d="M158 120H202" stroke="#5f2f1b" stroke-width="1"/>
+        <path d="M158 113L200 108" stroke="#5b2c14" stroke-width="5" stroke-linecap="round"/><path d="M162 108L202 113" stroke="#6e3517" stroke-width="5" stroke-linecap="round"/>
+        <g class="flames">
+          <path class="flame" d="M180 112C158 110 160 92 172 82C172 92 177 94 180 86C181 72 176 68 184 54C190 70 206 88 200 102C198 110 192 112 180 112Z" fill="#ff7a1a"/>
+          <path class="flame flame--b" d="M180 112C168 111 168 98 176 90C177 97 180 98 182 92C184 82 183 80 187 72C192 84 196 96 192 104C190 110 186 112 180 112Z" fill="#ffc233"/>
+          <path class="flame flame--c" d="M180 112C174 111 174 104 179 98C181 102 183 102 184 98C187 103 188 108 186 110C184 112 182 112 180 112Z" fill="#fff3b0"/>
+        </g>
+        <g class="sparks" fill="#ffd36a"><circle cx="176" cy="70" r="1.3" style="--d:0s"/><circle cx="186" cy="64" r="1.1" style="--d:.7s"/><circle cx="181" cy="58" r="1.2" style="--d:1.3s"/></g>
+      </g>
+      ${[[208, 79, 20, 0], [210, 82, 18, .4], [207, 81, 22, .8], [209, 80, 20, 1.2], [211, 83, 18, 1.5]].map(([x, y, dx, d]) => khoi(x, y, dx, d)).join('')}`;
   const SCENE = {
     // ছাদনাতলা: banana trees, mangal ghot on an alpana, diyas, wooden floor
     ghot: `<rect width="360" height="150" fill="#7d2e22"/><g transform="translate(180 150)" opacity=".16" style="color:#fff4dc"><use href="#alpana" x="-130" y="-190" width="260" height="260"/></g>
       <path d="M0 128H360V150H0Z" fill="#8a4b2e"/><path d="M0 128H360" stroke="#5f2f1b" stroke-width="3"/>
       ${trees}
-      <circle class="kglow" cx="180" cy="78" r="52" fill="#ffd36a"/><circle class="glow" cx="114" cy="118" r="20" fill="#ffd36a"/><circle class="glow glow--b" cx="246" cy="118" r="20" fill="#ffd36a"/>
-      <svg x="140" y="22" width="80" height="113" viewBox="0 0 120 170"><use href="#kalash"/></svg>
-      <svg x="96" y="106" width="36" height="29" viewBox="0 0 100 80"><use href="#diya"/></svg><svg x="228" y="106" width="36" height="29" viewBox="0 0 100 80"><use href="#diya"/></svg>`,
+      <circle class="kglow" cx="228" cy="100" r="46" fill="#ffd36a"/>
+      ${homa}`,
     // প্রীতিভোজ: banana-leaf plate with rice, fish, bowls and sweets
     lotus: `<rect width="360" height="150" fill="#5a0c16"/><g opacity=".1" style="color:#fff4dc"><use href="#alpana" x="40" y="-40" width="280" height="280"/></g>
       <path d="M0 128H360V150H0Z" fill="#8a4b2e"/><path d="M0 128H360" stroke="#5f2f1b" stroke-width="3"/>
@@ -236,10 +307,10 @@
         const t = (j + 0.5) / k, x = x0 + t * sw, y = y0 + 4 * sag * t * (1 - t);
         const slope = Math.atan2(4 * sag * (1 - 2 * t), sw) * 180 / Math.PI;
         if (beli) {
-          s += flowerTag(j % 4 === 2 ? 'joba' : j % 2 ? 'shola' : 'jasmine', x, y + 2, j % 4 === 2 ? 17 : j % 2 ? 15 : 12, j * 31);
+          s += flowerTag(j % 4 === 2 ? 'rose' : j % 2 ? 'shola' : 'jasmine', x, y + 2, j % 4 === 2 ? 17 : j % 2 ? 15 : 12, j * 31);
         } else {
           s += `<use href="#aam" x="${f1(x - 6)}" y="${f1(y - 1)}" width="12" height="31" transform="rotate(${f1(slope)} ${f1(x)} ${f1(y)})"/>`;
-          if (j % 3 === 1) s += flowerTag(j % 6 === 1 ? 'joba' : 'jasmine', x, y, j % 6 === 1 ? 16 : 12, j * 37);
+          if (j % 3 === 1) s += flowerTag(j % 6 === 1 ? 'rose' : 'jasmine', x, y, j % 6 === 1 ? 16 : 12, j * 37);
         }
       }
     }
@@ -248,7 +319,7 @@
       const len = 36 + ((i * 3) % 4) * 11, cnt = Math.floor(len / 14);
       s += `<path d="M${f1(x)} ${y0}V${y0 + len}" stroke="#5f6d2a" stroke-width="1.3"/>`;
       for (let c = 0; c < cnt; c++) s += flowerTag(c % 2 ? 'jasmine' : 'shola', x, y0 + 8 + c * 14, c % 2 ? 12 : 16, c * 40);
-      s += flowerTag('joba', x, y0 + len + 8, 18);
+      s += flowerTag('rose', x, y0 + len + 8, 18);
     }
     host.innerHTML = `<svg viewBox="0 0 ${w} ${H}" width="${w}" height="${H}" aria-hidden="true">${s}</svg>`;
   }
@@ -257,7 +328,7 @@
     const cx = +d.cx || 118, cy = +d.cy || 130, r = +d.r || 105, a0 = +d.a0 || 187, a1 = +d.a1 || 353, cnt = +d.n || 15, big = +d.size || 23;
     let s = '';
     const at = (k) => { const deg = a0 + (k * (a1 - a0)) / cnt, a = deg * Math.PI / 180; return [deg, cx + r * Math.cos(a), cy + r * Math.sin(a)]; };
-    // mango-leaf fringe pointing outward, then jasmine / joba / shola flowers on the ring
+    // mango-leaf fringe pointing outward, then jasmine / rose / shola flowers on the ring
     for (let k = 0; k <= cnt * 2; k++) {
       const deg = a0 + (k * (a1 - a0)) / (cnt * 2), a = deg * Math.PI / 180, x = cx + r * Math.cos(a), y = cy + r * Math.sin(a);
       const lw = f1(big * 0.46), lh = f1(big * 1.15);
@@ -265,9 +336,9 @@
     }
     for (let k = 0; k <= cnt; k++) {
       const [, x, y] = at(k), m = k % 3;
-      s += flowerTag(m === 1 ? 'jasmine' : m === 2 ? 'shola' : 'joba', x, y, m === 1 ? f1(big * 0.62) : m === 2 ? f1(big * 0.8) : f1(big * 0.9), k * 37);
+      s += flowerTag(m === 1 ? 'jasmine' : m === 2 ? 'shola' : 'rose', x, y, m === 1 ? f1(big * 0.62) : m === 2 ? f1(big * 0.8) : f1(big * 0.9), k * 37);
     }
-    s += flowerTag('joba', cx - r, cy - 2, f1(big * 1.25)) + flowerTag('joba', cx + r, cy - 2, f1(big * 1.25));
+    s += flowerTag('rose', cx - r, cy - 2, f1(big * 1.25)) + flowerTag('rose', cx + r, cy - 2, f1(big * 1.25));
     svg.innerHTML = s;
   }
   const swagHosts = $$('[data-swags]');
@@ -296,7 +367,7 @@
   }
   function flowerRain() {
     if (reduced) return;
-    const host = $('#rain'), ids = ['joba', 'shola', 'jasmine', 'joba', 'rose', 'jasmine', 'shola'];
+    const host = $('#rain'), ids = ['rose', 'shola', 'jasmine', 'rose', 'rose', 'jasmine', 'shola'];
     const wave = (n, delay) => {
       for (let i = 0; i < n; i++) {
         const el = document.createElement('div'), s = rand(15, 32).toFixed(0), t = rand(3.4, 6.2), id = ids[(Math.random() * ids.length) | 0];

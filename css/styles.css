@@ -335,6 +335,13 @@ html,body{height:100%;overflow:hidden;scroll-behavior:auto}
 
 .ev--ghot .kglow{opacity:.3;transform-box:fill-box;transform-origin:center;animation:kpulse 3s ease-in-out infinite}
 @keyframes kpulse{0%,100%{opacity:.18;transform:scale(.85)}50%{opacity:.45;transform:scale(1.15)}}
+.ev--ghot .flame{transform-box:fill-box;transform-origin:50% 100%;animation:flame .8s ease-in-out infinite alternate}
+.ev--ghot .flame--b{animation-duration:.6s;animation-delay:-.3s}.ev--ghot .flame--c{animation-duration:.5s;animation-delay:-.15s}
+@keyframes flame{0%{transform:scale(1,1) skewX(0)}100%{transform:scale(.9,1.13) skewX(-4deg)}}
+.ev--ghot .khoi{opacity:0;animation:khoiFall 1.8s ease-in infinite;animation-delay:var(--d)}
+@keyframes khoiFall{0%{opacity:0;transform:translate(0,0)}12%{opacity:1}75%{opacity:1;transform:translate(var(--dx),var(--dy))}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
+.ev--ghot .sparks circle{opacity:0;animation:spark 2s ease-out infinite;animation-delay:var(--d)}
+@keyframes spark{0%{opacity:0;transform:translateY(8px)}30%{opacity:.9}100%{opacity:0;transform:translateY(-16px)}}
 .ev--ghot .btree{transform-box:fill-box;transform-origin:50% 100%;animation:treeSway 5s ease-in-out infinite}
 @keyframes treeSway{0%,100%{rotate:-1.2deg}50%{rotate:1.2deg}}
 
