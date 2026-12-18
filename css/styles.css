@@ -113,10 +113,11 @@ a{color:inherit}
 @keyframes leafWind{0%,100%{rotate:calc(var(--a) * -.6)}28%{rotate:var(--a)}52%{rotate:calc(var(--a) * -.3)}76%{rotate:calc(var(--a) * .7)}}
 .kola{position:relative;width:100%;height:100%;transform-origin:50% 100%}
 .kola img{position:absolute;inset:0;width:100%;height:100%;display:block}
-.kola__c{transform-origin:50% 53%;animation:kolaCrown 4.6s ease-in-out infinite}
-.tree--r .kola__c{animation-delay:-2s}
-@keyframes kolaCrown{0%,100%{transform:rotate(-2.4deg) skewX(-.6deg)}50%{transform:rotate(2.8deg) skewX(.8deg)}}
-@media (prefers-reduced-motion:reduce){.kola__c{animation:none}}
+.kola__s{transform-origin:50% 38.6%;animation:kolaLeaf calc(3.6s + var(--i)*.55s) ease-in-out calc(var(--i)*-.9s) infinite}
+.kola__s:nth-of-type(odd){--a:2.6deg}.kola__s:nth-of-type(even){--a:-2.2deg}
+.tree--r .kola__s{animation-delay:calc(var(--i)*-.9s - 1.7s)}
+@keyframes kolaLeaf{0%,100%{transform:rotate(calc(var(--a,2deg) * -1))}50%{transform:rotate(var(--a,2deg))}}
+@media (prefers-reduced-motion:reduce){.kola__s{animation:none}}
 .gate__drops{position:absolute;left:0;right:0;top:54px;z-index:7;pointer-events:none;display:flex;justify-content:center;align-items:center;gap:14px}
 .fota{width:15px;height:15px;border-radius:50%;animation:fotaIn .8s cubic-bezier(.3,1.6,.5,1) var(--d) both,fotaGlow 3.2s ease-in-out calc(var(--d) + .8s) infinite}
 .fota--y{background:radial-gradient(circle at 38% 32%,#ffe68a,#f2b705 58%,#c98a00);box-shadow:0 1px 3px rgba(120,70,0,.45),inset 0 0 0 1px rgba(150,95,0,.25)}
