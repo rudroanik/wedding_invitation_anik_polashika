@@ -339,6 +339,11 @@ html,body{height:100%;overflow:hidden;scroll-behavior:auto}
 
 .ev--ghot .kglow{opacity:.3;transform-box:fill-box;transform-origin:center;animation:kpulse 3s ease-in-out infinite}
 @keyframes kpulse{0%,100%{opacity:.18;transform:scale(.85)}50%{opacity:.45;transform:scale(1.15)}}
+.ev--lotus .fd{opacity:0}
+.ev--lotus.is-in .fd{animation:fdIn .8s var(--ease) var(--d) both}
+@keyframes fdIn{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
+.ev--lotus .bub{opacity:0;animation:bubUp 2.2s ease-in infinite;animation-delay:calc(var(--d) + 1.6s)}
+@keyframes bubUp{0%{opacity:0;transform:translateY(0)}15%{opacity:.95}100%{opacity:0;transform:translateY(-22px)}}
 .ev--ghot .flame{transform-box:fill-box;transform-origin:50% 100%;animation:flame .8s ease-in-out infinite alternate}
 .ev--ghot .flame--b{animation-duration:.6s;animation-delay:-.3s}.ev--ghot .flame--c{animation-duration:.5s;animation-delay:-.15s}
 @keyframes flame{0%{transform:scale(1,1) skewX(0)}100%{transform:scale(.9,1.13) skewX(-4deg)}}
