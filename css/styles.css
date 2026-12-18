@@ -304,8 +304,12 @@ html,body{height:100%;overflow:hidden;scroll-behavior:auto}
 .music.is-on .music__eq{display:flex}.music.is-on .music__off{display:none}
 @keyframes eq{from{height:4px}to{height:16px}}
 
-.gate__title{position:relative;z-index:4;margin-top:clamp(0px,.4svh,4px);font:400 clamp(24px,7vw,31px)/1.2 var(--display);color:var(--red);letter-spacing:.02em}
-.gate__title::before,.gate__title::after{content:"";display:inline-block;width:clamp(22px,8vw,40px);height:7px;margin:0 10px;vertical-align:middle;background:radial-gradient(circle,var(--terra) 2px,transparent 2.4px) 0 50%/10px 7px repeat-x}
+.gate__title{position:relative;z-index:4;display:inline-flex;align-items:center;justify-content:center;gap:clamp(8px,2.6vw,14px);margin-top:clamp(0px,.4svh,4px);font:400 clamp(33px,9.6vw,44px)/1.25 var(--display);letter-spacing:.015em;filter:drop-shadow(0 1.5px 0 rgba(255,236,190,.9)) drop-shadow(0 3px 5px rgba(90,12,22,.28))}
+.gate__title{color:var(--red);background:linear-gradient(100deg,#7a0f1c 0%,#c9291f 28%,#e0a53a 46%,#fff0b8 50%,#e0a53a 54%,#c9291f 72%,#7a0f1c 100%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:titleShine 6s ease-in-out 1.2s infinite}
+@keyframes titleShine{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+.gate__title::before,.gate__title::after{content:"";flex:none;width:clamp(30px,10vw,54px);height:12px;-webkit-text-fill-color:initial;background:radial-gradient(circle at 50% 50%,#c9291f 0 3px,transparent 3.6px) 100% 50%/12px 12px no-repeat,linear-gradient(90deg,transparent,#b8862e 70%) 0 50%/calc(100% - 12px) 2px no-repeat}
+.gate__title::after{transform:scaleX(-1)}
+@media (prefers-reduced-motion:reduce){.gate__title{animation:none;background-position:50% 0}}
 /* flower rain when the invitation opens */
 .rain{position:fixed;inset:0;z-index:70;pointer-events:none;overflow:hidden}
 .fl{position:absolute;top:-40px;left:var(--x);width:var(--s);height:var(--s);will-change:transform;animation:flFall var(--t) cubic-bezier(.35,.1,.65,1) var(--w) both}
