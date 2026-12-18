@@ -466,8 +466,8 @@
   function makeAudio() {
     audio = new Audio(M.src); audio.loop = true; audio.preload = 'auto'; audio.volume = (M.volume ?? 70) / 100;
     // Start silently at load (browsers allow muted autoplay), then unmute on the first tap.
-    audio.muted = true;
-    audio.setAttribute('playsinline', '');
+    if (!/iPad|iPhone|iPod/.test(navigator.userAgent)) audio.muted = true;
+    audio.setAttribute('playsinline', ''); audio.setAttribute('webkit-playsinline', '');
     audio.addEventListener('pause', () => setPlaying(false));
     audio.addEventListener('playing', () => { setPlaying(!audio.muted); if (!audio.muted) musicBtn.classList.remove('needs-tap'); });
     audio.addEventListener('volumechange', () => { if (!audio.paused) setPlaying(!audio.muted); });
@@ -492,6 +492,9 @@
     makeAudio();
   }
   const hasMusic = !!(M.src || M.youtubeId);
+  // iPhone: play through the media channel so the silent switch doesn't mute it.
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (_) {}
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   setPlaying(false);
   function playMusic(silent) {
     wantPlay = true;
@@ -507,9 +510,9 @@
   // Browsers block sound until the guest touches the page, so try at load and again on the very first touch/key anywhere.
   if (hasMusic) {
     musicBtn.hidden = false; // visible on the gate too, as a manual fallback
-    playMusic(true);
+    if (!isIOS) playMusic(true); // iOS ignores/blocks silent autoplay; wait for the first tap there
     // Phones only allow sound after a completed tap (touchend/click), not on touchstart, so keep listening until it plays.
-    const evs = ['pointerdown', 'touchstart', 'click', 'touchend', 'pointerup', 'keydown'];
+    const evs = ['click', 'touchend', 'pointerup', 'keydown'];
     const firstGesture = (ev) => {
       if (ev && ev.target && ev.target.closest && ev.target.closest('#musicBtn')) return; // the button handles itself
       if (playing) { evs.forEach((t) => document.removeEventListener(t, firstGesture)); return; }
