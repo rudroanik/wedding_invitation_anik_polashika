@@ -83,13 +83,14 @@
 
   /* ───── Events ───── */
   const L = W.events.labels;
-  const treeAt = (x) => `<svg x="${x}" y="-40" width="125" height="190" viewBox="-20 0 460 700" overflow="hidden"><use href="#btree"/></svg>`;
+  const treeAt = (x) => `<svg x="${x}" y="-40" width="125" height="190" viewBox="-20 0 460 700" overflow="hidden"><use class="btree" href="#btree"/></svg>`;
   const trees = `${treeAt(-12)}<g transform="translate(360 0) scale(-1 1)">${treeAt(-12)}</g>`;
   const SCENE = {
     // ছাদনাতলা: banana trees, mangal ghot on an alpana, diyas, wooden floor
     ghot: `<rect width="360" height="150" fill="#7d2e22"/><g transform="translate(180 150)" opacity=".16" style="color:#fff4dc"><use href="#alpana" x="-130" y="-190" width="260" height="260"/></g>
       <path d="M0 128H360V150H0Z" fill="#8a4b2e"/><path d="M0 128H360" stroke="#5f2f1b" stroke-width="3"/>
       ${trees}
+      <circle class="kglow" cx="180" cy="78" r="52" fill="#ffd36a"/><circle class="glow" cx="114" cy="118" r="20" fill="#ffd36a"/><circle class="glow glow--b" cx="246" cy="118" r="20" fill="#ffd36a"/>
       <svg x="140" y="22" width="80" height="113" viewBox="0 0 120 170"><use href="#kalash"/></svg>
       <svg x="96" y="106" width="36" height="29" viewBox="0 0 100 80"><use href="#diya"/></svg><svg x="228" y="106" width="36" height="29" viewBox="0 0 100 80"><use href="#diya"/></svg>`,
     // প্রীতিভোজ: banana-leaf plate with rice, fish, bowls and sweets
@@ -100,7 +101,9 @@
       <path d="M92 104C104 94 124 94 134 104C124 114 104 114 92 104Z" fill="#cfd6d8" stroke="#6b7478" stroke-width="1.2"/><path d="M92 104L80 96V112Z" fill="#b6bec1" stroke="#6b7478" stroke-width="1.2"/><circle cx="125" cy="102" r="1.6" fill="#2b2f30"/>
       <g stroke="#7a4a1c" stroke-width="1.4"><circle cx="206" cy="82" r="12" fill="#c8923a"/><circle cx="232" cy="96" r="12" fill="#c8923a"/><circle cx="206" cy="108" r="12" fill="#c8923a"/></g><circle cx="206" cy="82" r="8" fill="#a8441c"/><circle cx="232" cy="96" r="8" fill="#e8c35a"/><circle cx="206" cy="108" r="8" fill="#f5efe0"/>
       <circle cx="264" cy="86" r="8" fill="#fffaf0" stroke="#cdb88a"/><circle cx="276" cy="98" r="8" fill="#fffaf0" stroke="#cdb88a"/><path d="M168 74C178 66 186 70 188 80" fill="none" stroke="#2f9a3a" stroke-width="3" stroke-linecap="round"/><path d="M172 112C180 104 192 106 196 114Z" fill="#f2d24a" stroke="#b8941a" stroke-width="1"/>
-      <svg x="10" y="98" width="46" height="37" viewBox="0 0 100 80"><use href="#diya"/></svg><svg x="304" y="98" width="46" height="37" viewBox="0 0 100 80"><use href="#diya"/></svg>`,
+      <circle class="glow" cx="33" cy="104" r="22" fill="#ffd36a"/><circle class="glow glow--b" cx="327" cy="104" r="22" fill="#ffd36a"/>
+      <svg x="10" y="98" width="46" height="37" viewBox="0 0 100 80"><use href="#diya"/></svg><svg x="304" y="98" width="46" height="37" viewBox="0 0 100 80"><use href="#diya"/></svg>
+      <g class="steam" fill="none" stroke="#fff4dc" stroke-width="2.6" stroke-linecap="round"><path d="M138 78C130 68 146 62 138 52"/><path d="M152 76C144 66 160 60 152 48" style="--i:1"/><path d="M166 78C158 68 174 62 166 52" style="--i:2"/></g>`,
   };
   const row = (icon, label, value, extra = '') =>
     `<div class="ev__row">${icon}<div><dt>${esc(label)}</dt><dd>${value}${extra}</dd></div></div>`;
@@ -401,14 +404,14 @@
   let foldT;
   addEventListener('resize', () => { clearTimeout(foldT); foldT = setTimeout(() => { const pgEl = pages[pg]; if (pgEl && pgEl.id === 'message') foldLetter(pgEl, true); }, 250); });
 
-  function reveal(page) {
+  function reveal(page, early) {
     if (page.id === 'couple') openShutters(page);
     if (page.id === 'message') requestAnimationFrame(() => (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => foldLetter(page, allReveal)));
     const rs = $$('.reveal', page);
     rs.forEach((r) => r.classList.remove('is-in'));
     if (allReveal || reduced) { rs.forEach((r) => r.classList.add('is-in')); return; }
     void page.offsetWidth;
-    rs.forEach((r, i) => setTimeout(() => r.classList.add('is-in'), 280 + i * 120));
+    rs.forEach((r, i) => setTimeout(() => r.classList.add('is-in'), (early ? 0 : 280) + i * (early ? 80 : 120)));
   }
   function go(i, instant) {
     if (lock || i < 0 || i >= pages.length || i === pg) return;
@@ -416,27 +419,27 @@
     to.scrollTop = 0;
     from.classList.remove('is-active');
     to.classList.add('is-active');
-    pg = i; paint(); reveal(to); checkEnd();
+    pg = i; paint(); reveal(to, true); checkEnd();
     $('#pageStatus').textContent = nameOf(to);
     try { history.replaceState(null, '', '#' + to.id); } catch (_) {}
     if (instant || reduced) { to.focus({ preventScroll: true }); return; }
     from.classList.add(dir > 0 ? 'out-l' : 'out-r');
     to.classList.add(dir > 0 ? 'in-r' : 'in-l');
     lock = true;
-    setTimeout(() => { from.classList.remove('out-l', 'out-r'); to.classList.remove('in-r', 'in-l'); lock = false; to.focus({ preventScroll: true }); }, 900);
+    setTimeout(() => { from.classList.remove('out-l', 'out-r'); to.classList.remove('in-r', 'in-l'); lock = false; to.focus({ preventScroll: true }); }, 1050);
   }
   prevBtn.addEventListener('click', () => go(pg - 1));
   nextBtn.addEventListener('click', () => go(pg + 1));
   more.addEventListener('click', () => go(1));
   dotsEl.addEventListener('click', (e) => { const d = e.target.closest('.dot'); if (d) go(+d.dataset.i); });
   document.addEventListener('keydown', (e) => {
-    if (!opened || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (!opened || !welcome.hidden || e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.key === 'ArrowRight') go(pg + 1); else if (e.key === 'ArrowLeft') go(pg - 1);
   });
   let tx = null, ty = null;
   $('#pager').addEventListener('touchstart', (e) => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
   $('#pager').addEventListener('touchend', (e) => {
-    if (tx == null || !opened) return;
+    if (tx == null || !opened || !welcome.hidden) return;
     const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; tx = null;
     if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.6) go(pg + (dx < 0 ? 1 : -1));
   }, { passive: true });
@@ -446,6 +449,7 @@
   function showWelcome() {
     welcome.hidden = false; welcome.classList.remove('is-out');
     $('#welcomeCard').focus({ preventScroll: true });
+    burst($('.petals', welcome));
   }
   function closeWelcome() {
     if (welcome.hidden || welcome.classList.contains('is-out')) return;
@@ -453,8 +457,9 @@
     setTimeout(() => { welcome.hidden = true; welcome.classList.remove('is-out'); }, reduced ? 0 : 450);
     go(1);
   }
-  welcome.addEventListener('click', closeWelcome);
-  document.addEventListener('keydown', (e) => { if (!welcome.hidden && (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape')) { e.preventDefault(); closeWelcome(); } });
+  // Only the button moves on; taps on the card or backdrop, Escape and swipes do nothing.
+  $('#welcomeGo').addEventListener('click', closeWelcome);
+  document.addEventListener('keydown', (e) => { if (!welcome.hidden && e.key === 'Escape') e.preventDefault(); });
 
   /* ───── মালা বদল: garlands fly between the bride and groom on the opening scene ───── */
   (() => {
