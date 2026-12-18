@@ -582,7 +582,7 @@
     letter.style.width = w + 'px'; letter.classList.add('is-folded');
     wrap.addEventListener('click', () => wrap.classList.toggle('is-open'));
     if (instant) { wrap.classList.add('no-anim', 'is-open'); requestAnimationFrame(() => requestAnimationFrame(() => wrap.classList.remove('no-anim'))); }
-    else setTimeout(() => wrap.classList.add('is-open'), 1100);
+    else setTimeout(() => wrap.classList.add('is-open'), 350);
   }
   let foldT;
   addEventListener('resize', () => { clearTimeout(foldT); foldT = setTimeout(() => { const pgEl = pages[pg]; if (pgEl && pgEl.id === 'message') foldLetter(pgEl, true); }, 250); });
