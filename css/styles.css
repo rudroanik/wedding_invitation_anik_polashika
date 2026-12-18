@@ -97,7 +97,7 @@ a{color:inherit}
 .names__and{font-size:.46em;line-height:1.1;color:var(--red)}
 .gate__bless{position:relative;z-index:4;max-width:34ch;margin-top:clamp(6px,1.4svh,14px);padding:0 18px;font:400 clamp(14px,3.7vw,16px)/1.6 var(--text);color:#4a2218}
 .gate__date{position:relative;z-index:8;margin-top:clamp(4px,1svh,10px);font:500 clamp(15px,4vw,17.5px)/1.55 var(--text);color:var(--maroon-700)}
-.couple-wrap{position:relative;z-index:5;width:min(92%,400px,calc(25svh * 1.6));margin-top:clamp(4px,1.2svh,12px);margin-bottom:-9px;cursor:pointer}
+.couple-wrap{position:relative;z-index:5;width:min(84%,360px,calc(23svh * 1.26));margin-top:clamp(4px,1.2svh,12px);margin-bottom:-9px;cursor:pointer}
 .scene-couple{display:block;width:100%;height:auto}
 .malabodol{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 /* the bride sits on the groom's left (the viewer's right) */
