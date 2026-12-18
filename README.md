@@ -19,3 +19,6 @@ Everything (names, dates, venues, message, gallery, share text) is in `js/config
 - `css/styles.css`, `css/fonts.css` design tokens and styles; fonts self-hosted in `assets/fonts/`
 - `js/app.js` renders sections from the config; gate opening, garlands, petals, countdown, lightbox
 - `DESIGN.md`, `PRODUCT.md` design and product notes
+
+## Font
+Kalpurush (Tanbin Islam Siyam, SIL Open Font License) in `assets/fonts/kalpurush.ttf`.

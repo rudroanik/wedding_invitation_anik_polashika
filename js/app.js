@@ -55,6 +55,7 @@
       <div class="arch">
         <svg class="arch__wreath" viewBox="0 0 236 130" data-wreath aria-hidden="true"></svg>
         <div class="arch__frame"><div class="arch__img">${media}</div></div>
+        <div class="arch__shut" aria-hidden="true"><i class="shutter shutter--l"></i><i class="shutter shutter--r"></i></div>
       </div>
       <div class="person__txt">
         <p class="person__role">${esc(p.role)}</p>
@@ -65,10 +66,20 @@
       </div>
     </article>`;
   };
-  $('#coupleGrid').innerHTML = person(W.groom, 'groom') + person(W.bride, 'bride');
+  // গাঁটছড়া: the knot that ties the groom's chadar to the bride's saree, where "two paths meet"
+  const KNOT = `<div class="couple__knot reveal" aria-hidden="true"><svg viewBox="0 0 300 92">
+    <path d="M44 0C70 34 112 40 150 46" fill="none" stroke="#7d2e22" stroke-width="3" stroke-dasharray="0 8" stroke-linecap="round"/>
+    <path d="M256 92C230 58 188 52 150 46" fill="none" stroke="#7d2e22" stroke-width="3" stroke-dasharray="0 8" stroke-linecap="round"/>
+    <path d="M148 46C120 18 96 24 100 44C104 62 130 58 148 46Z" fill="#fffaf0" stroke="#3a1a12" stroke-width="2.2" stroke-linejoin="round"/><path d="M104 36C118 32 132 38 142 46M103 46C118 50 132 50 142 48" fill="none" stroke="#c9291f" stroke-width="2"/>
+    <path d="M152 46C180 18 204 24 200 44C196 62 170 58 152 46Z" fill="#c9291f" stroke="#3a1a12" stroke-width="2.2" stroke-linejoin="round"/><path d="M196 36C182 32 168 38 158 46M197 46C182 50 168 50 158 48" fill="none" stroke="#d9a441" stroke-width="2" stroke-dasharray="4 3"/>
+    <path d="M142 52L126 86L140 82L148 62Z" fill="#fffaf0" stroke="#3a1a12" stroke-width="2" stroke-linejoin="round"/><path d="M130 80L142 66" stroke="#c9291f" stroke-width="2"/>
+    <path d="M158 52L174 86L160 82L152 62Z" fill="#c9291f" stroke="#3a1a12" stroke-width="2" stroke-linejoin="round"/><path d="M170 80L158 66" stroke="#d9a441" stroke-width="2"/>
+    <circle cx="150" cy="46" r="10" fill="#d9a441" stroke="#3a1a12" stroke-width="2.2"/><circle cx="150" cy="46" r="3.6" fill="#c9291f"/>
+  </svg></div>`;
+  $('#coupleGrid').innerHTML = person(W.groom, 'groom') + KNOT + person(W.bride, 'bride');
 
   /* ───── Message ───── */
-  $('#msgBody').innerHTML = W.message.paragraphs.map((t) => `<p>${esc(t)}</p>`).join('');
+  $('#msgBody').innerHTML = W.message.paragraphs.map((t) => `<p>${esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')}</p>`).join('');
 
   /* ───── Events ───── */
   const L = W.events.labels;
@@ -147,38 +158,6 @@
   }
   tick();
   cdTimer = setInterval(tick, 1000);
-
-  /* ───── Gallery + lightbox ───── */
-  const G = W.gallery.items;
-  const galGrid = $('#galGrid');
-  const ART = [['folk-couple', '0 0 400 250'], ['kalash', '0 0 120 170'], ['lotus', '0 0 124 56'], ['diya', '0 0 100 80'], ['joba', '0 0 40 40'], ['jhorokha', '0 0 300 330'], ['kalka', '0 0 40 60']];
-  const ph = (i, cls) => { const [id, vb] = ART[i % ART.length], [, , w, h] = vb.split(' '); return `<span class="${cls}"><svg viewBox="${vb}" aria-hidden="true"><use href="#${id}" width="${w}" height="${h}"/></svg><b>${bn(i + 1)}</b></span>`; };
-  galGrid.innerHTML = G.map((g, i) => `<li class="reveal" style="--d:${(i % 4) * 0.08}s"><button class="gal__btn" type="button" data-i="${i}" aria-label="${esc(g.alt)}">${g.src ? `<img src="${esc(g.src)}" alt="" loading="lazy" decoding="async">` : ph(i, 'gal__ph')}</button></li>`).join('');
-  if (G.some((g) => g.src)) galGrid.classList.add('gal--filled');
-
-  const lb = $('#lightbox'), lbFig = $('#lbFig');
-  let cur = 0;
-  const LB = W.gallery.lightbox;
-  $('#lbClose').textContent = LB.close;
-  $('#lbPrev').setAttribute('aria-label', LB.prev);
-  $('#lbNext').setAttribute('aria-label', LB.next);
-  function showImg(i) {
-    cur = (i + G.length) % G.length;
-    const g = G[cur];
-    lbFig.innerHTML = `${g.src ? `<img src="${esc(g.src)}" alt="${esc(g.alt)}">` : ph(cur, 'lb__ph')}<figcaption>${esc(g.alt)}</figcaption>`;
-  }
-  galGrid.addEventListener('click', (e) => {
-    const b = e.target.closest('.gal__btn'); if (!b) return;
-    showImg(+b.dataset.i); lb.showModal();
-  });
-  $('#lbClose').addEventListener('click', () => lb.close());
-  $('#lbPrev').addEventListener('click', () => showImg(cur - 1));
-  $('#lbNext').addEventListener('click', () => showImg(cur + 1));
-  lb.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
-  lb.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') showImg(cur - 1); if (e.key === 'ArrowRight') showImg(cur + 1); });
-  let sx = null;
-  lb.addEventListener('pointerdown', (e) => { sx = e.clientX; });
-  lb.addEventListener('pointerup', (e) => { if (sx == null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 60) showImg(cur + (dx < 0 ? 1 : -1)); });
 
   /* ───── Closing photo (replaces the folk scene when a photo is set) ───── */
   if (W.blessing.photo) {
@@ -370,14 +349,61 @@
     prevBtn.style.visibility = pg === 0 ? 'hidden' : '';
     nextBtn.style.visibility = pg === pages.length - 1 ? 'hidden' : '';
   }
+  // The previous / next bar stays fixed at the bottom on every page after the opening scene.
   function checkEnd() {
-    const p = pages[pg];
-    const atEnd = p.scrollHeight - p.clientHeight - p.scrollTop <= 28;
-    nav.classList.toggle('is-up', opened && pg > 0 && atEnd);
+    const on = opened && pg > 0;
+    nav.classList.toggle('is-up', on);
+    html.classList.toggle('nav-on', on);
   }
   pages.forEach((p) => p.addEventListener('scroll', checkEnd, { passive: true }));
   addEventListener('resize', checkEnd);
+  // Janala: the portrait shutters swing open one after another when the couple page appears; tap a portrait to replay.
+  function openShutters(page) {
+    const ps = $$('.person', page);
+    ps.forEach((p) => p.classList.remove('is-open'));
+    ps.forEach((p, i) => setTimeout(() => p.classList.add('is-open'), allReveal || reduced ? 0 : 1000 + i * 700));
+  }
+  $('#coupleGrid').addEventListener('click', (e) => { const p = e.target.closest('.person'); if (p && e.target.closest('.arch')) p.classList.toggle('is-open'); });
+  // রাজকীয় চিঠি: the family message starts as a folded, sealed letter and unfolds panel by panel.
+  function foldLetter(page, instant) {
+    if (reduced) return;
+    $$('.lfold', page).forEach((n) => n.remove());
+    const letter = $('.letter', page);
+    if (!letter) return;
+    letter.classList.remove('is-folded'); letter.style.width = '';
+    const w = letter.offsetWidth, h = letter.offsetHeight;
+    if (!w || !h) return;
+    const h1 = Math.round(h / 3), h3 = h - 2 * h1;
+    const slice = (off) => {
+      const c = letter.cloneNode(true);
+      c.classList.remove('reveal', 'is-in'); c.removeAttribute('id'); c.setAttribute('aria-hidden', 'true');
+      $$('[id]', c).forEach((e) => e.removeAttribute('id'));
+      c.style.cssText = `position:absolute;left:0;top:${-off}px;width:${w}px;height:${h}px;margin:0;opacity:1;translate:none`;
+      return c;
+    };
+    const seal = '<svg class="lf__seal" width="70" height="70" aria-hidden="true"><use href="#alpana"/></svg>';
+    const panel = (cls, off, hh, top, back) => {
+      const d = document.createElement('div');
+      d.className = 'lf ' + cls; d.style.cssText = `top:${top}px;height:${hh}px`;
+      d.innerHTML = '<div class="lf__f"></div>' + (back === null ? '' : `<div class="lf__b">${back}</div>`);
+      $('.lf__f', d).append(slice(off));
+      return d;
+    };
+    const wrap = document.createElement('div');
+    wrap.className = 'lfold'; wrap.style.height = h + 'px';
+    wrap.append(panel('lf--mid', h1, h1, h1, null), panel('lf--top', 0, h1, 0, seal), panel('lf--bot', 2 * h1, h3, 2 * h1, ''));
+    letter.before(wrap);
+    letter.style.width = w + 'px'; letter.classList.add('is-folded');
+    wrap.addEventListener('click', () => wrap.classList.toggle('is-open'));
+    if (instant) { wrap.classList.add('no-anim', 'is-open'); requestAnimationFrame(() => requestAnimationFrame(() => wrap.classList.remove('no-anim'))); }
+    else setTimeout(() => wrap.classList.add('is-open'), 1100);
+  }
+  let foldT;
+  addEventListener('resize', () => { clearTimeout(foldT); foldT = setTimeout(() => { const pgEl = pages[pg]; if (pgEl && pgEl.id === 'message') foldLetter(pgEl, true); }, 250); });
+
   function reveal(page) {
+    if (page.id === 'couple') openShutters(page);
+    if (page.id === 'message') requestAnimationFrame(() => (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => foldLetter(page, allReveal)));
     const rs = $$('.reveal', page);
     rs.forEach((r) => r.classList.remove('is-in'));
     if (allReveal || reduced) { rs.forEach((r) => r.classList.add('is-in')); return; }
@@ -390,7 +416,7 @@
     to.scrollTop = 0;
     from.classList.remove('is-active');
     to.classList.add('is-active');
-    pg = i; paint(); reveal(to); nav.classList.remove('is-up'); setTimeout(checkEnd, 120);
+    pg = i; paint(); reveal(to); checkEnd();
     $('#pageStatus').textContent = nameOf(to);
     try { history.replaceState(null, '', '#' + to.id); } catch (_) {}
     if (instant || reduced) { to.focus({ preventScroll: true }); return; }
@@ -404,13 +430,13 @@
   more.addEventListener('click', () => go(1));
   dotsEl.addEventListener('click', (e) => { const d = e.target.closest('.dot'); if (d) go(+d.dataset.i); });
   document.addEventListener('keydown', (e) => {
-    if (!opened || lb.open || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (!opened || e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.key === 'ArrowRight') go(pg + 1); else if (e.key === 'ArrowLeft') go(pg - 1);
   });
   let tx = null, ty = null;
   $('#pager').addEventListener('touchstart', (e) => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
   $('#pager').addEventListener('touchend', (e) => {
-    if (tx == null || !opened || lb.open) return;
+    if (tx == null || !opened) return;
     const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; tx = null;
     if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.6) go(pg + (dx < 0 ? 1 : -1));
   }, { passive: true });
@@ -429,6 +455,38 @@
   }
   welcome.addEventListener('click', closeWelcome);
   document.addEventListener('keydown', (e) => { if (!welcome.hidden && (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape')) { e.preventDefault(); closeWelcome(); } });
+
+  /* ───── মালা বদল: garlands fly between the bride and groom on the opening scene ───── */
+  (() => {
+    const svg = $('#malaBodol'), wrap = $('#coupleWrap');
+    if (!svg) return;
+    const bz = (a, b, c, d, t) => { const u = 1 - t; return [0, 1].map((k) => u * u * u * a[k] + 3 * u * u * t * b[k] + 3 * u * t * t * c[k] + t * t * t * d[k]); };
+    const chain = (a, b, c, d, n, r) => Array.from({ length: n + 1 }, (_, i) => {
+      const [x, y] = bz(a, b, c, d, i / n), big = i % 2 === 0;
+      return `<circle cx="${f1(x)}" cy="${f1(y)}" r="${big ? r : r - 0.8}" fill="${big ? '#fffaf0' : '#c9291f'}" stroke="#3a1a12" stroke-width="1.1"/>` + (big ? `<circle cx="${f1(x)}" cy="${f1(y)}" r="1.1" fill="#e0b84a"/>` : '');
+    }).join('');
+    // each garland is drawn where it ends up (on the partner's neck); the animation brings it from the giver's hands
+    svg.innerHTML =
+      `<g transform="translate(290 234) scale(.9) translate(-290 -234)"><g class="mb mb--a mb__in">${chain([272, 104], [256, 156], [302, 190], [318, 106], 17, 5.2)}</g></g>` +
+      `<g transform="translate(105 234) scale(.9) translate(-105 -234)"><g class="mb mb--b mb__in">${chain([93, 94], [86, 134], [128, 140], [127, 98], 14, 4.6)}</g></g>`;
+    const play = () => {
+      svg.classList.remove('is-play', 'is-done'); void svg.getBoundingClientRect();
+      if (reduced) { svg.classList.add('is-done'); return; }
+      svg.classList.add('is-play');
+      setTimeout(() => svg.classList.add('is-done'), 4300);
+    };
+    setTimeout(play, reduced ? 0 : 1100);
+    wrap.addEventListener('click', play);
+  })();
+
+  /* ───── Names plaque: two shutter doors (janala) open to reveal অনিক ও পলাশিকা ───── */
+  (() => {
+    const pl = $('#gateNames');
+    if (!pl) return;
+    pl.insertAdjacentHTML('beforeend', '<span class="plaque__shut" aria-hidden="true"><i class="shutter shutter--l"></i><i class="shutter shutter--r"></i></span>');
+    setTimeout(() => pl.classList.add('is-open'), reduced ? 0 : 900);
+    pl.addEventListener('click', () => pl.classList.toggle('is-open'));
+  })();
 
   /* ───── Gate: open the invitation ───── */
   function open(instant) {

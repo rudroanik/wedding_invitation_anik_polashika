@@ -18,22 +18,22 @@ colors:
   ink-soft: "#6a4a42"
 typography:
   display:
-    fontFamily: "Tiro Bangla, Noto Serif Bengali, serif"
+    fontFamily: "Kalpurush, Tiro Bangla, serif"
     fontSize: "clamp(46px, 13.4vw, 86px)"
     fontWeight: 400
     lineHeight: 1.1
   headline:
-    fontFamily: "Tiro Bangla, Noto Serif Bengali, serif"
+    fontFamily: "Kalpurush, Tiro Bangla, serif"
     fontSize: "clamp(30px, 8.4vw, 46px)"
     fontWeight: 400
     lineHeight: 1.3
   body:
-    fontFamily: "Bn Digits, Hind Siliguri, system-ui, sans-serif"
+    fontFamily: "Kalpurush, Hind Siliguri, system-ui, sans-serif"
     fontSize: "17px"
     fontWeight: 400
     lineHeight: 1.8
   label:
-    fontFamily: "Bn Digits, Hind Siliguri, system-ui, sans-serif"
+    fontFamily: "Kalpurush, Hind Siliguri, system-ui, sans-serif"
     fontSize: "15.5px"
     fontWeight: 500
     lineHeight: 1.5
@@ -140,3 +140,7 @@ Red-and-white checked gamcha bands mark the top of ivory, parchment and maroon s
 ## Inner pages
 
 Every page after the opening scene is a framed card (max 520px) in the same folk language: terracotta zigzag and wave border bands top and bottom, alpana corner squares, a faint paisley (kalka) wallpaper, a lotus-and-dots heading ornament with a gamcha strip, arched portrait and map frames, and event headers with a fanlight sunburst. Maroon pages (message, countdown, closing) alternate with wall-beige pages (couple, events, location, gallery). The countdown and closing pages end on the seated couple on a wooden floor with banana trees at the sides. Gallery placeholders are folk illustrations (couple, kalash, lotus, diya, marigold, jharokha, kalka).
+
+## Typeface
+
+The whole site is set in **Kalpurush**, the standard Bangla Unicode typeface (SIL Open Font License, bundled at `assets/fonts/kalpurush.ttf`), with Tiro Bangla and Hind Siliguri only as fallbacks.
