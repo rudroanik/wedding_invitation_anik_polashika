@@ -77,10 +77,38 @@
     <path d="M158 52L174 86L160 82L152 62Z" fill="#c9291f" stroke="#3a1a12" stroke-width="2" stroke-linejoin="round"/><path d="M170 80L158 66" stroke="#d9a441" stroke-width="2"/>
     <circle cx="150" cy="46" r="10" fill="#d9a441" stroke="#3a1a12" stroke-width="2.2"/><circle cx="150" cy="46" r="3.6" fill="#c9291f"/>
   </svg></div>`;
-  $('#coupleGrid').innerHTML = person(W.groom, 'groom') + KNOT + person(W.bride, 'bride');
+  $('#coupleGrid').innerHTML = person(W.groom, 'groom') + KNOT + person(W.bride, 'bride')
+    + '<button type="button" class="btn btn--maroon couple__next" id="coupleNext"></button>';
+  const coupleGrid = $('#coupleGrid'), coupleNext = $('#coupleNext');
+  const NEXT_LABEL = { groom: 'কনের পরিচয় দেখুন →', bride: '← বরের পরিচয় দেখুন' };
+  function showWho(who, open) {
+    coupleGrid.dataset.who = who;
+    coupleNext.textContent = NEXT_LABEL[who];
+    $$('.person', coupleGrid).forEach((p, i) => p.classList.toggle('is-open', false));
+    const cur = $$('.person', coupleGrid)[who === 'groom' ? 0 : 1];
+    if (open) setTimeout(() => cur.classList.add('is-open'), allReveal || reduced ? 0 : 250);
+  }
+  showWho('groom', false);
+  coupleNext.addEventListener('click', () => showWho(coupleGrid.dataset.who === 'groom' ? 'bride' : 'groom', true));
 
   /* ───── Message ───── */
-  $('#msgBody').innerHTML = W.message.paragraphs.map((t) => `<p>${esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')}</p>`).join('');
+  {
+    const M = W.message, b = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    const hr = '<div class="inv__hr" aria-hidden="true"><i></i></div>';
+    const side = '<svg class="inv__fl" viewBox="0 0 40 60" aria-hidden="true"><use href="#kalka"/></svg>';
+    $('#msgBody').innerHTML = `
+      <h2 class="inv__ban" id="msgT">${side}<span><small>${esc(M.titleSmall)}</small><b>${esc(M.titleBig)}</b></span>${side}</h2>
+      <p class="inv__greet">${esc(M.greeting)}</p>${hr}
+      <p class="inv__t">${esc(M.lead)}</p>
+      <p class="inv__date"><span>${esc(M.date)}</span></p>
+      <p class="inv__t">${esc(M.then)}</p>
+      <p class="inv__names">${esc(M.names)}</p>${hr}
+      ${M.paragraphs.map((t) => `<p class="inv__t inv__t--p">${b(t)}</p>`).join('')}
+      <p class="inv__bless">${esc(M.blessing)}</p>
+      <p class="inv__wish">${side}<span>${esc(M.wish)}</span>${side}</p>
+      <p class="inv__close">${esc(M.closing)}</p>${hr}
+      <p class="inv__sign">${esc(M.signature)}</p>`;
+  }
 
   /* ───── Events ───── */
   const L = W.events.labels;
@@ -545,9 +573,9 @@
   addEventListener('resize', checkEnd);
   // Janala: the portrait shutters swing open one after another when the couple page appears; tap a portrait to replay.
   function openShutters(page) {
-    const ps = $$('.person', page);
-    ps.forEach((p) => p.classList.remove('is-open'));
-    ps.forEach((p, i) => setTimeout(() => p.classList.add('is-open'), allReveal || reduced ? 0 : 1000 + i * 700));
+    showWho('groom', false);
+    const p = $$('.person', page)[0];
+    setTimeout(() => p.classList.add('is-open'), allReveal || reduced ? 0 : 1000);
   }
   $('#coupleGrid').addEventListener('click', (e) => { const p = e.target.closest('.person'); if (p && e.target.closest('.arch')) p.classList.toggle('is-open'); });
   // রাজকীয় চিঠি: the family message starts as a folded, sealed letter and unfolds panel by panel.
@@ -585,11 +613,13 @@
     else setTimeout(() => wrap.classList.add('is-open'), 350);
   }
   let foldT;
+  // fonts load lazily once the page is first shown; re-measure the letter when they land so its height is right
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', () => { clearTimeout(foldT); foldT = setTimeout(() => { const pgEl = pages[pg]; if (pgEl && pgEl.id === 'message') foldLetter(pgEl, true); }, 120); });
   addEventListener('resize', () => { clearTimeout(foldT); foldT = setTimeout(() => { const pgEl = pages[pg]; if (pgEl && pgEl.id === 'message') foldLetter(pgEl, true); }, 250); });
 
   function reveal(page, early) {
     if (page.id === 'couple') openShutters(page);
-    if (page.id === 'message') requestAnimationFrame(() => (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => foldLetter(page, allReveal)));
+    if (page.id === 'message') (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(() => requestAnimationFrame(() => foldLetter(page, allReveal)), 120));
     const rs = $$('.reveal', page);
     rs.forEach((r) => r.classList.remove('is-in'));
     if (allReveal || reduced) { rs.forEach((r) => r.classList.add('is-in')); return; }
