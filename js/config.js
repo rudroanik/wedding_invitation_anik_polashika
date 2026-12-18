@@ -88,10 +88,10 @@ window.WEDDING = {
         date: '১১ ফেব্রুয়ারি ২০২৭',
         weekday: 'বৃহস্পতিবার',
         time: 'সন্ধ্যা ০৫:৫৬-০৯:৪৬ (লগ্ন অনুযায়ী)', // e.g. 'সন্ধ্যা ৭:০০ (লগ্ন অনুযায়ী)'
-        venue: 'কনের বাড়ি',
-        address: 'সাহা পাড়া, মধুপুর, টাঙ্গাইল',
+        venue: 'মধুপুর অডিটোরিয়াম',
+        address: 'মধুপুর, টাঙ্গাইল',
         rituals: 'বরবরণ · শুভদৃষ্টি · মালাবদল · সম্প্রদান · সপ্তপদী · সিঁদুরদান',
-        mapQuery: 'Madhupur, Tangail, Bangladesh',
+        mapQuery: 'Madhupur Auditorium, Gopalpur - Modhupur Rd, Madhupur', // J24G+9WG (from the shared Google Maps link)
       },
       {
         id: 'bouvat',
@@ -126,7 +126,7 @@ window.WEDDING = {
     text: 'আপনার উপস্থিতি ও আশীর্বাদ আমাদের এই বিশেষ দিনটিকে আরও স্মরণীয় করে তুলবে। এই শুভ অনুষ্ঠানে আপনাকে সঙ্গে পাওয়ার অপেক্ষায় রইলাম।',
     // Photo of the couple shown on the last page (leave empty to show the folk drawing instead).
     photo: 'assets/photos/couple.jpg',
-    photoAlt: 'অনিক ও পলাশিকা',
+    photoAlt: '',
     whatsappLabel: 'হোয়াটসঅ্যাপে শেয়ার করুন',
     copyLabel: 'লিংক কপি করুন',
     copiedLabel: 'লিংক কপি হয়েছে',

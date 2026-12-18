@@ -53,6 +53,7 @@
     const parents = `শ্রী ${esc(p.father)} ও শ্রীমতী ${esc(p.mother)}-এর ${esc(p.relation)}`;
     return `<article class="person reveal">
       <div class="arch">
+        <svg class="arch__alp" aria-hidden="true"><use href="#alpana"/></svg>
         <svg class="arch__wreath" viewBox="0 0 236 130" data-wreath aria-hidden="true"></svg>
         <div class="arch__frame"><div class="arch__img">${media}</div></div>
         <div class="arch__shut" aria-hidden="true"><i class="shutter shutter--l"></i><i class="shutter shutter--r"></i></div>
@@ -133,16 +134,39 @@
     </div></article>`;
   }).join('');
 
+  /* ───── Alpona on every page: a big one that blooms in and turns, plus two small ones in the corners ───── */
+  $$('.page > .sec').forEach((sec) => {
+    const mk = (cls) => { const a = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); a.setAttribute('class', cls); a.setAttribute('aria-hidden', 'true'); a.innerHTML = '<use href="#alpana"/>'; return a; };
+    if (!sec.querySelector(':scope > .sec__alp')) sec.prepend(mk('sec__alp'));
+    sec.prepend(mk('sec__alp2 sec__alp2--tr'), mk('sec__alp2 sec__alp2--bl'));
+  });
+
   /* ───── Places (de-duplicated by map query) ───── */
   const seen = new Set();
   $('#placeGrid').innerHTML = W.events.items.filter((e) => !seen.has(e.mapQuery) && seen.add(e.mapQuery)).map((e) =>
-    `<article class="place reveal">
-      <p class="place__kind">${esc(e.title)}</p>
-      <h3>${esc(e.venue)}</h3>
-      <p class="place__addr">${esc(e.address)}</p>
-      <div class="place__map"><iframe title="${esc(e.venue)} — মানচিত্র" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=${mapQ(e.mapQuery)}&z=${W.location.zoom}&output=embed"></iframe></div>
-      <a class="btn btn--maroon" href="${dirUrl(e.mapQuery)}" target="_blank" rel="noopener">${ico.nav}${esc(W.location.directions)}</a>
-    </article>`).join('');
+    `<article class="place reveal"><div class="place__in">
+      <div class="place__top" aria-hidden="true">
+        <svg viewBox="0 0 360 130" preserveAspectRatio="xMidYMid slice">
+          <g class="pl__dots" fill="#f6e6b4"><circle cx="40" cy="30" r="1.6"/><circle cx="96" cy="16" r="1.2"/><circle cx="318" cy="24" r="1.6"/><circle cx="290" cy="104" r="1.2"/><circle cx="62" cy="96" r="1.4"/></g>
+          <path class="pl__road" d="M24 108C76 30 128 122 184 70S250 40 262 84" fill="none" stroke="#f6e6b4" stroke-opacity=".35" stroke-width="2" stroke-dasharray="4 6" stroke-linecap="round"/>
+          <path class="pl__trail" pathLength="100" d="M24 108C76 30 128 122 184 70S250 40 262 84" fill="none" stroke="#e3c27a" stroke-width="3" stroke-linecap="round"/>
+          <circle class="pl__start" cx="24" cy="108" r="5" fill="#fffaf0" stroke="#e3c27a" stroke-width="2"/>
+          <g transform="translate(262 92)">
+            <ellipse class="pl__ring" rx="10" ry="4" fill="none" stroke="#f6e6b4" stroke-width="1.6"/>
+            <ellipse class="pl__ring pl__ring--b" rx="10" ry="4" fill="none" stroke="#f6e6b4" stroke-width="1.6"/>
+            <ellipse rx="9" ry="3.2" fill="#000" opacity=".28"/>
+            <g class="pl__pin"><g class="pl__bob"><path d="M0 -4C-13 -22 -18 -30 -18 -40A18 18 0 0 1 18 -40C18 -30 13 -22 0 -4Z" fill="#d6342c" stroke="#fffaf0" stroke-width="2.4" stroke-linejoin="round"/><circle cy="-40" r="7" fill="#fffaf0"/><circle cy="-40" r="3" fill="#b3141f"/></g></g>
+          </g>
+        </svg>
+      </div>
+      <div class="place__body">
+        <p class="place__kind">${esc(e.title)}</p>
+        <h3>${esc(e.venue)}</h3>
+        <p class="place__addr">${esc(e.address)}</p>
+        <div class="place__map"><i class="pm__c pm__c--tl"></i><i class="pm__c pm__c--tr"></i><i class="pm__c pm__c--bl"></i><i class="pm__c pm__c--br"></i><iframe title="${esc(e.venue)} — মানচিত্র" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=${mapQ(e.mapQuery)}&z=${W.location.zoom}&output=embed"></iframe><span class="pm__vig" aria-hidden="true"></span><span class="pm__pin" aria-hidden="true"><svg viewBox="-20 -44 40 52"><path d="M0 6C-12 -10 -17 -18 -17 -26A17 17 0 0 1 17 -26C17 -18 12 -10 0 6Z" fill="#d6342c" stroke="#fffaf0" stroke-width="2.4" stroke-linejoin="round"/><circle cy="-26" r="6.5" fill="#fffaf0"/><circle cy="-26" r="2.8" fill="#b3141f"/></svg></span><svg class="pm__compass" viewBox="-20 -20 40 40" aria-hidden="true"><circle r="18" fill="#fbf3e3" stroke="#7d2e22" stroke-width="2"/><path d="M0 -13L4 0L0 13L-4 0Z" fill="#c9291f"/><path d="M0 -13L4 0H-4Z" fill="#7d2e22"/><circle r="2" fill="#e3c27a" stroke="#7d2e22" stroke-width=".8"/></svg></div>
+        <a class="btn btn--maroon" href="${dirUrl(e.mapQuery)}" target="_blank" rel="noopener">${ico.nav}${esc(W.location.directions)}</a>
+      </div>
+    </div></article>`).join('');
 
   /* ───── Countdown ───── */
   const target = new Date(W.date.countdownTo).getTime();
@@ -168,7 +192,7 @@
     $$('.scene, .tree', sec).forEach((e) => e.remove());
     const fig = document.createElement('figure');
     fig.className = 'arch arch--wide closePhoto reveal';
-    fig.innerHTML = `<svg class="arch__wreath" viewBox="0 0 236 130" data-wreath aria-hidden="true"></svg><div class="arch__frame"><div class="arch__img"><img src="${esc(W.blessing.photo)}" alt="${esc(W.blessing.photoAlt || '')}" loading="lazy" decoding="async"></div></div>`;
+    fig.innerHTML = `<span class="halo" aria-hidden="true"></span><span class="halo halo--b" aria-hidden="true"></span><svg class="arch__wreath" viewBox="0 0 236 130" data-wreath aria-hidden="true"></svg><div class="arch__frame"><div class="arch__img"><img src="${esc(W.blessing.photo)}" alt="${esc(W.blessing.photoAlt || '')}" loading="lazy" decoding="async"></div></div>`;
     $('.close__text', sec).after(fig);
     sec.classList.add('has-photo');
   }
