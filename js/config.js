@@ -32,20 +32,20 @@ window.WEDDING = {
   groom: {
     role: 'বর',
     first: 'অনিক',
-    name: 'অনিক রায়',
+    name: 'অনিক রায় (রুদ্র)',
     relation: 'একমাত্র পুত্র',
     father: 'রামপ্রসাদ রায়',
     mother: 'মনি রায়',
-    home: 'ছোট চাঁদপুর, নজিপুর পৌরসভা, পত্নীতলা, নওগাঁ',
+    home: 'ছোট চাঁদপুর, নজিপুর, নওগাঁ',
     intro: '',
-    photo: 'assets/photos/groom.jpg',
-    photoZoom: 1.7, photoOrigin: '50% 44%', // crop: zoom, and the point (head and shoulders) that is centered in the frame
+    photo: 'assets/photos/groom-blazer.jpg',
+    photoZoom: 1.7, photoOrigin: '51% 34%', // crop: zoom, and the point (head and shoulders) that is centered in the frame
   },
 
   bride: {
     role: 'কনে',
     first: 'পলাশিকা',
-    name: 'পলাশিকা সাহা',
+    name: 'পলাশিকা সাহা (তপা)',
     relation: 'মেজো কন্যা',
     father: 'স্বপন সাহা',
     mother: 'সাবিত্রী সাহা',

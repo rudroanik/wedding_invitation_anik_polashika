@@ -361,6 +361,12 @@
   }
   musicBtn.addEventListener('click', () => { if (playing) { userPaused = true; pauseMusic(); } else { userPaused = false; playMusic(); } });
   // If the browser blocked sound on the first tap, try again on the next tap anywhere (unless the guest paused it).
+  // Browsers block sound until the guest touches the page, so try at load and again on the very first touch/key anywhere.
+  if (hasMusic) {
+    playMusic();
+    const firstGesture = () => { if (!userPaused && !playing) playMusic(); };
+    ['pointerdown', 'touchstart', 'keydown'].forEach((t) => document.addEventListener(t, firstGesture, { once: true, passive: true }));
+  }
   document.addEventListener('pointerdown', () => { if (opened && wantPlay && !playing && !userPaused) playMusic(); }, { passive: true });
 
   /* ───── Pager: previous / next with animated page turns ───── */
