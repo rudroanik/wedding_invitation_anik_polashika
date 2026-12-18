@@ -658,3 +658,9 @@ html,body{height:100%;overflow:hidden;scroll-behavior:auto}
 .arch__alp{position:absolute;left:50%;top:50%;z-index:-1;width:185%;aspect-ratio:1;translate:-50% -50%;color:var(--terra);opacity:.22;pointer-events:none;--alp-core:transparent}
 .page.is-active .person .arch__alp{animation:alpBloom 2s var(--ease) .4s both,turn 120s linear 2.4s infinite}
 .page.is-active .person:last-child .arch__alp{animation:alpBloom 2s var(--ease) .7s both,turn 120s linear reverse 2.7s infinite}
+
+/* photo header (শুভ বিবাহ): static illustration */
+.ev__top--photo{height:auto;aspect-ratio:16/9;background:#3a1a12}
+.ev__top--photo::after{z-index:3}
+.ph{position:absolute;inset:0}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}

@@ -254,9 +254,11 @@
       : `<div class="ev__date ev__date--tbd">${ico.cal}<span>${esc(L.date)}: ${tbd}</span></div>`;
     const steps = e.rituals.includes('·') ? e.rituals.split('·').map((s) => s.trim()).filter(Boolean) : null;
     return `<article class="ev ev--${esc(e.theme)} reveal"><div class="ev__in">
-      <div class="ev__top" aria-hidden="true">
+      ${e.image ? `<div class="ev__top ev__top--photo" aria-hidden="true">
+        <div class="ph"><img src="${esc(e.image)}" alt="" decoding="async"></div>
+      </div>` : `<div class="ev__top" aria-hidden="true">
         <svg class="ev__scene" viewBox="0 0 360 150" preserveAspectRatio="xMidYMax meet">${SCENE[e.theme] || SCENE.ghot}</svg>
-      </div>
+      </div>`}
       <div class="ev__body">
         <h3>${esc(e.title)}</h3>
         <p class="ev__sub">${esc(e.subtitle)}</p>
@@ -463,8 +465,12 @@
   }
   function makeAudio() {
     audio = new Audio(M.src); audio.loop = true; audio.preload = 'auto'; audio.volume = (M.volume ?? 70) / 100;
+    // Start silently at load (browsers allow muted autoplay), then unmute on the first tap.
+    audio.muted = true;
+    audio.setAttribute('playsinline', '');
     audio.addEventListener('pause', () => setPlaying(false));
-    audio.addEventListener('playing', () => { setPlaying(true); musicBtn.classList.remove('needs-tap'); });
+    audio.addEventListener('playing', () => { setPlaying(!audio.muted); if (!audio.muted) musicBtn.classList.remove('needs-tap'); });
+    audio.addEventListener('volumechange', () => { if (!audio.paused) setPlaying(!audio.muted); });
     audio.addEventListener('error', () => { console.error('Music file could not be loaded:', M.src); musicBtn.classList.add('needs-tap'); });
   }
   if (M.youtubeId) {
@@ -487,9 +493,9 @@
   }
   const hasMusic = !!(M.src || M.youtubeId);
   setPlaying(false);
-  function playMusic() {
+  function playMusic(silent) {
     wantPlay = true;
-    if (audio) audio.play().then(() => musicBtn.classList.remove('needs-tap')).catch(() => { setPlaying(false); musicBtn.classList.add('needs-tap'); });
+    if (audio) { if (!silent) audio.muted = false; audio.play().then(() => musicBtn.classList.remove('needs-tap')).catch(() => { setPlaying(false); if (!silent) musicBtn.classList.add('needs-tap'); }); }
     else if (ytReady && yt) yt.playVideo();
   }
   function pauseMusic() {
@@ -500,7 +506,7 @@
   // If the browser blocked sound on the first tap, try again on the next tap anywhere (unless the guest paused it).
   // Browsers block sound until the guest touches the page, so try at load and again on the very first touch/key anywhere.
   if (hasMusic) {
-    playMusic();
+    playMusic(true);
     // Phones only allow sound after a completed tap (touchend/click), not on touchstart, so keep listening until it plays.
     const evs = ['click', 'touchend', 'pointerup', 'keydown'];
     const firstGesture = () => {

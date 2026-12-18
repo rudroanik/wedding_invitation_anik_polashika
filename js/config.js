@@ -83,6 +83,7 @@ window.WEDDING = {
       {
         id: 'biye',
         theme: 'ghot',
+        image: 'assets/Gemini_Generated_Image_4b93e76fa70cb4e4.jpeg',
         title: 'শুভ বিবাহ',
         subtitle: 'বিয়ের মূল অনুষ্ঠান',
         date: '১১ ফেব্রুয়ারি ২০২৭',
