@@ -140,11 +140,9 @@ window.WEDDING = {
   },
 
   // Song that starts when the invitation is opened.
-  // Option 1 (recommended, works offline, needs a file you have the rights to): src: 'assets/song.mp3'
-  // Option 2: a YouTube video id (needs internet; YouTube may show ads and its terms apply).
+  // Plays assets/music.mp3 (no YouTube).
   music: {
-    youtubeId: 'u2XOyXN1Ppo', // plays from YouTube when the page is hosted (needs internet)
-    src: 'assets/song.mp3',   // fallback if YouTube cannot play, e.g. the page opened as a local file
+    src: 'assets/music.mp3',
     start: 0,
     volume: 70,
     on: 'গান বন্ধ করুন',
