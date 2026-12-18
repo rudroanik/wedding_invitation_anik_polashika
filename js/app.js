@@ -72,32 +72,51 @@
 
   /* ───── Events ───── */
   const L = W.events.labels;
-  const emblem = {
-    ghot: use('kalash', '0 0 120 170'),
-    lotus: `<svg viewBox="0 0 124 56" style="height:auto;width:74px" aria-hidden="true"><use href="#lotus"/></svg>`,
+  const treeAt = (x) => `<svg x="${x}" y="-40" width="125" height="190" viewBox="-20 0 460 700" overflow="hidden"><use href="#btree"/></svg>`;
+  const trees = `${treeAt(-12)}<g transform="translate(360 0) scale(-1 1)">${treeAt(-12)}</g>`;
+  const SCENE = {
+    // ছাদনাতলা: banana trees, mangal ghot on an alpana, diyas, wooden floor
+    ghot: `<rect width="360" height="150" fill="#7d2e22"/><g transform="translate(180 150)" opacity=".16" style="color:#fff4dc"><use href="#alpana" x="-130" y="-190" width="260" height="260"/></g>
+      <path d="M0 128H360V150H0Z" fill="#8a4b2e"/><path d="M0 128H360" stroke="#5f2f1b" stroke-width="3"/>
+      ${trees}
+      <svg x="140" y="22" width="80" height="113" viewBox="0 0 120 170"><use href="#kalash"/></svg>
+      <svg x="96" y="106" width="36" height="29" viewBox="0 0 100 80"><use href="#diya"/></svg><svg x="228" y="106" width="36" height="29" viewBox="0 0 100 80"><use href="#diya"/></svg>`,
+    // প্রীতিভোজ: banana-leaf plate with rice, fish, bowls and sweets
+    lotus: `<rect width="360" height="150" fill="#5a0c16"/><g opacity=".1" style="color:#fff4dc"><use href="#alpana" x="40" y="-40" width="280" height="280"/></g>
+      <path d="M0 128H360V150H0Z" fill="#8a4b2e"/><path d="M0 128H360" stroke="#5f2f1b" stroke-width="3"/>
+      <path d="M52 96C66 56 294 56 308 96C294 134 66 134 52 96Z" fill="#3b7a38" stroke="#1d4d22" stroke-width="2"/><path d="M52 96H308" stroke="#bfe39a" stroke-width="2.2"/><path d="M66 82C140 70 220 70 294 82M64 110C140 124 220 124 296 110" fill="none" stroke="#2c6330" stroke-width="1" opacity=".7"/>
+      <ellipse cx="150" cy="92" rx="30" ry="17" fill="#fffaf0" stroke="#cdb88a" stroke-width="1.2"/><g fill="#e8dcc0"><circle cx="138" cy="86" r="1.6"/><circle cx="152" cy="82" r="1.6"/><circle cx="162" cy="90" r="1.6"/><circle cx="144" cy="96" r="1.6"/><circle cx="158" cy="98" r="1.6"/></g>
+      <path d="M92 104C104 94 124 94 134 104C124 114 104 114 92 104Z" fill="#cfd6d8" stroke="#6b7478" stroke-width="1.2"/><path d="M92 104L80 96V112Z" fill="#b6bec1" stroke="#6b7478" stroke-width="1.2"/><circle cx="125" cy="102" r="1.6" fill="#2b2f30"/>
+      <g stroke="#7a4a1c" stroke-width="1.4"><circle cx="206" cy="82" r="12" fill="#c8923a"/><circle cx="232" cy="96" r="12" fill="#c8923a"/><circle cx="206" cy="108" r="12" fill="#c8923a"/></g><circle cx="206" cy="82" r="8" fill="#a8441c"/><circle cx="232" cy="96" r="8" fill="#e8c35a"/><circle cx="206" cy="108" r="8" fill="#f5efe0"/>
+      <circle cx="264" cy="86" r="8" fill="#fffaf0" stroke="#cdb88a"/><circle cx="276" cy="98" r="8" fill="#fffaf0" stroke="#cdb88a"/><path d="M168 74C178 66 186 70 188 80" fill="none" stroke="#2f9a3a" stroke-width="3" stroke-linecap="round"/><path d="M172 112C180 104 192 106 196 114Z" fill="#f2d24a" stroke="#b8941a" stroke-width="1"/>
+      <svg x="10" y="98" width="46" height="37" viewBox="0 0 100 80"><use href="#diya"/></svg><svg x="304" y="98" width="46" height="37" viewBox="0 0 100 80"><use href="#diya"/></svg>`,
   };
   const row = (icon, label, value, extra = '') =>
     `<div class="ev__row">${icon}<div><dt>${esc(label)}</dt><dd>${value}${extra}</dd></div></div>`;
   const tbd = `<span class="is-tbd">${esc(W.events.tbd)}</span>`;
   $('#eventGrid').innerHTML = W.events.items.map((e) => {
-    const dateTxt = e.date ? esc([e.weekday, e.date].filter(Boolean).join(', ')) : tbd;
-    return `<article class="ev ev--${esc(e.theme)} reveal">
+    const [day, ...restDate] = (e.date || '').split(' ');
+    const dateBlock = e.date
+      ? `<div class="ev__date" aria-label="${esc([e.weekday, e.date].filter(Boolean).join(', '))}"><b aria-hidden="true">${esc(day)}</b><hr class="ev__vr"><span aria-hidden="true"><i>${esc(restDate.join(' '))}</i>${e.weekday ? `<em>${esc(e.weekday)}</em>` : ''}</span></div>`
+      : `<div class="ev__date ev__date--tbd">${ico.cal}<span>${esc(L.date)}: ${tbd}</span></div>`;
+    const steps = e.rituals.includes('·') ? e.rituals.split('·').map((s) => s.trim()).filter(Boolean) : null;
+    return `<article class="ev ev--${esc(e.theme)} reveal"><div class="ev__in">
       <div class="ev__top" aria-hidden="true">
-        <div class="swags" data-swags="card" data-mix="${e.theme === 'lotus' ? 'beli' : 'aam'}"></div>
-        <div class="ev__emblem">${emblem[e.theme] || emblem.ghot}</div>
+        <svg class="ev__scene" viewBox="0 0 360 150" preserveAspectRatio="xMidYMax meet">${SCENE[e.theme] || SCENE.ghot}</svg>
+        ${e.theme === 'lotus' ? '<div class="swags" data-swags="card" data-mix="beli"></div>' : ''}
       </div>
       <div class="ev__body">
         <h3>${esc(e.title)}</h3>
         <p class="ev__sub">${esc(e.subtitle)}</p>
+        ${dateBlock}
         <dl class="ev__rows">
-          ${row(ico.cal, L.date, dateTxt)}
           ${row(ico.clock, L.time, e.time ? esc(e.time) : tbd)}
           ${row(ico.pin, L.venue, esc(e.venue), `<small>${esc(e.address)}</small>`)}
         </dl>
-        <p class="ev__note">${esc(e.rituals)}</p>
+        ${steps ? `<ul class="ev__chips">${steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>` : `<p class="ev__note">${esc(e.rituals)}</p>`}
         <a class="btn btn--maroon" href="${dirUrl(e.mapQuery)}" target="_blank" rel="noopener">${ico.nav}${esc(L.map)}</a>
       </div>
-    </article>`;
+    </div></article>`;
   }).join('');
 
   /* ───── Places (de-duplicated by map query) ───── */
