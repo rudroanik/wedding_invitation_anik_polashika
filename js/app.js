@@ -629,8 +629,10 @@
     void page.offsetWidth;
     rs.forEach((r, i) => setTimeout(() => r.classList.add('is-in'), (early ? 0 : 280) + i * (early ? 80 : 120)));
   }
-  function go(i, instant) {
+  function go(i, instant, passWelcome) {
     if (lock || i < 0 || i >= pages.length || i === pg) return;
+    // from the opening scene, "next page" first shows the welcome card
+    if (pg === 0 && i === 1 && !passWelcome && !instant && welcome.hidden) { showWelcome(); return; }
     const dir = i > pg ? 1 : -1, from = pages[pg], to = pages[i];
     to.scrollTop = 0;
     from.classList.remove('is-active');
@@ -671,7 +673,7 @@
     if (welcome.hidden || welcome.classList.contains('is-out')) return;
     welcome.classList.add('is-out');
     setTimeout(() => { welcome.hidden = true; welcome.classList.remove('is-out'); }, reduced ? 0 : 450);
-    go(1);
+    go(1, false, true);
   }
   // Only the button moves on; taps on the card or backdrop, Escape and swipes do nothing.
   $('#welcomeGo').addEventListener('click', closeWelcome);
@@ -704,7 +706,23 @@
   (() => {
     const host = $('#gateDrops');
     if (!host) return;
-    host.innerHTML = ['y', 'r', 'y'].map((c, i) => `<i class="fota fota--${c}" style="--d:${(.6 + i * .35).toFixed(2)}s"></i>`).join('');
+    // hand-dabbed powder: rough edge, heaped centre, fine grain and a few stray specks (different every time)
+    const pal = { y: ['#f7c62a', '#e0a000', '#b87800'], r: ['#e0301f', '#b81c12', '#7a0b0a'] };
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    host.innerHTML = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+      <filter id="powder" x="-30%" y="-30%" width="160%" height="160%">
+        <feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="4" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="5" result="d"/>
+        <feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="2" seed="9" result="g"/>
+        <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .9 0 0 0 .45" result="ga"/>
+        <feComposite in="d" in2="ga" operator="in"/>
+      </filter></defs></svg>` + ['y', 'r', 'y'].map((c, i) => {
+      const [hi, mid, lo] = pal[c], R = c === 'r' ? 11 : 9.5;
+      const specks = Array.from({ length: 7 }, () => { const a = rnd(0, 6.28), d = rnd(R + 2, R + 8); return `<circle cx="${(18 + Math.cos(a) * d).toFixed(1)}" cy="${(18 + Math.sin(a) * d).toFixed(1)}" r="${rnd(.5, 1.3).toFixed(1)}" fill="${mid}" opacity="${rnd(.5, .9).toFixed(2)}"/>`; }).join('');
+      return `<svg class="fota fota--${c}" viewBox="0 0 36 36" style="--d:${(.6 + i * .35).toFixed(2)}s;rotate:${Math.round(rnd(-25, 25))}deg" aria-hidden="true">
+        <defs><radialGradient id="pg${c}${i}" cx="46%" cy="42%" r="62%"><stop offset="0" stop-color="${lo}"/><stop offset=".55" stop-color="${mid}"/><stop offset="1" stop-color="${hi}"/></radialGradient></defs>
+        <ellipse cx="18" cy="19.5" rx="${R}" ry="${R - 1}" fill="rgba(60,20,0,.18)" filter="url(#powder)"/>
+        <ellipse cx="18" cy="18" rx="${R}" ry="${R - .8}" fill="url(#pg${c}${i})" filter="url(#powder)"/>${specks}</svg>`;
+    }).join('');
   })();
 
   /* ───── Names plaque: two shutter doors (janala) open to reveal অনিক ও পলাশিকা ───── */
@@ -721,14 +739,14 @@
     if (opened) return; opened = true;
     gate.classList.add('is-open');
     html.classList.remove('is-sealed'); html.classList.add('has-nav');
-    nav.hidden = false; openBtn.hidden = true; more.hidden = false;
+    nav.hidden = false;
     paint(); checkEnd();
     if (hasMusic) { musicBtn.hidden = false; if (!instant) playMusic(); }
     if (!instant) { burst($('[data-petals]', gate)); flowerRain(); }
     swagHosts.forEach(buildSwags);
     if (!instant) setTimeout(showWelcome, reduced ? 0 : 900);
   }
-  openBtn.addEventListener('click', () => open(false));
+  openBtn.addEventListener('click', () => { if (opened) go(1); else open(false); });
   paint();
   const startIdx = location.hash ? pages.findIndex((p) => '#' + p.id === location.hash) : -1;
   if (startIdx > 0) { open(true); go(startIdx, true); }
