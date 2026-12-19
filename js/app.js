@@ -56,6 +56,7 @@
         <svg class="arch__alp" aria-hidden="true"><use href="#alpana"/></svg>
         <svg class="arch__wreath" viewBox="0 0 236 130" data-wreath aria-hidden="true"></svg>
         <div class="arch__frame"><div class="arch__img">${media}</div></div>
+        <svg class="arch__diya arch__diya--l" viewBox="0 -8 100 88" aria-hidden="true"><use href="#diya"/></svg><svg class="arch__diya arch__diya--r" viewBox="0 -8 100 88" aria-hidden="true"><use href="#diya"/></svg>
         <div class="arch__shut" aria-hidden="true"><i class="shutter shutter--l"></i><i class="shutter shutter--r"></i></div>
       </div>
       <div class="person__txt">
@@ -435,9 +436,10 @@
     }
     for (let k = 0; k <= cnt; k++) {
       const [, x, y] = at(k), m = k % 3;
-      s += flowerTag(m === 1 ? 'jasmine' : m === 2 ? 'shola' : 'rose', x, y, m === 1 ? f1(big * 0.62) : m === 2 ? f1(big * 0.8) : f1(big * 0.9), k * 37);
+      // Bengali garland: orange genda (marigold) with shola and beli (jasmine)
+      s += flowerTag(m === 1 ? 'jasmine' : m === 2 ? 'shola' : 'genda', x, y, m === 1 ? f1(big * 0.62) : m === 2 ? f1(big * 0.8) : f1(big * 1.0), k * 37);
     }
-    s += flowerTag('rose', cx - r, cy - 2, f1(big * 1.25)) + flowerTag('rose', cx + r, cy - 2, f1(big * 1.25));
+    s += flowerTag('genda', cx - r, cy - 2, f1(big * 1.3)) + flowerTag('genda', cx + r, cy - 2, f1(big * 1.3));
     svg.innerHTML = s;
   }
   const swagHosts = $$('[data-swags]');
@@ -620,7 +622,56 @@
   if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', () => { clearTimeout(foldT); foldT = setTimeout(() => { const pgEl = pages[pg]; if (pgEl && pgEl.id === 'message') foldLetter(pgEl, true); }, 120); });
   addEventListener('resize', () => { clearTimeout(foldT); foldT = setTimeout(() => { const pgEl = pages[pg]; if (pgEl && pgEl.id === 'message') foldLetter(pgEl, true); }, 250); });
 
+  /* ───── আতশবাজি: fireworks over the last page (canvas, no libraries) ───── */
+  const fireworks = (() => {
+    let cv, cx, raf, rockets = [], sparks = [], until = 0, nextAt = 0, dpr = 1;
+    const cols = ['#ffd36b', '#ff6a3d', '#e5322d', '#fff1c1', '#f2a33a', '#ff8fa3'];
+    const size = () => { dpr = Math.min(devicePixelRatio || 1, 2); cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; };
+    const launch = () => {
+      const x = rand(.15, .85) * innerWidth;
+      rockets.push({ x, y: innerHeight, vx: rand(-.6, .6), vy: -rand(innerHeight * .017, innerHeight * .023), ty: rand(.14, .42) * innerHeight, c: cols[(Math.random() * cols.length) | 0] });
+    };
+    const boom = (x, y, c) => {
+      const n = narrow ? 46 : 70, two = Math.random() < .4, c2 = cols[(Math.random() * cols.length) | 0];
+      for (let i = 0; i < n; i++) {
+        const a = (i / n) * 6.283 + rand(-.05, .05), v = rand(1.2, 4.2) * (i % 2 && two ? .55 : 1);
+        sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, d: rand(.011, .018), c: i % 2 && two ? c2 : c });
+      }
+    };
+    const frame = (t) => {
+      cx.clearRect(0, 0, cv.width, cv.height);
+      cx.save(); cx.scale(dpr, dpr); cx.globalCompositeOperation = 'lighter';
+      if (t < until && t > nextAt) { launch(); if (Math.random() < .35) launch(); nextAt = t + rand(450, 900); }
+      rockets = rockets.filter((r) => {
+        r.x += r.vx; r.y += r.vy; r.vy *= .985;
+        cx.fillStyle = r.c; cx.globalAlpha = .9; cx.fillRect(r.x - 1, r.y, 2, 6);
+        if (r.y <= r.ty || r.vy > -2) { boom(r.x, r.y, r.c); return false; }
+        return true;
+      });
+      sparks = sparks.filter((p) => {
+        p.x += p.vx; p.y += p.vy; p.vx *= .985; p.vy = p.vy * .985 + .045; p.life -= p.d;
+        if (p.life <= 0) return false;
+        cx.globalAlpha = Math.max(p.life, 0); cx.fillStyle = p.c; cx.beginPath(); cx.arc(p.x, p.y, 1.6 * p.life + .4, 0, 6.283); cx.fill();
+        return true;
+      });
+      cx.restore();
+      if (t < until || rockets.length || sparks.length) raf = requestAnimationFrame(frame); else stop();
+    };
+    function stop() { cancelAnimationFrame(raf); raf = 0; rockets = []; sparks = []; if (cv) cv.remove(); cv = null; }
+    return {
+      start(ms = 9000) {
+        if (reduced || raf) return;
+        cv = document.createElement('canvas'); cv.className = 'fireworks'; cv.setAttribute('aria-hidden', 'true');
+        document.body.append(cv); cx = cv.getContext('2d'); size();
+        const t0 = performance.now(); until = t0 + ms; nextAt = t0 + 500;
+        raf = requestAnimationFrame(frame);
+      },
+      stop,
+    };
+  })();
+
   function reveal(page, early) {
+    if (page.id === 'blessing') setTimeout(() => { if (pages[pg] === page) fireworks.start(); }, allReveal ? 0 : 900); else fireworks.stop();
     if (page.id === 'couple') openShutters(page);
     if (page.id === 'message') (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(() => requestAnimationFrame(() => foldLetter(page, allReveal)), 120));
     const rs = $$('.reveal', page);

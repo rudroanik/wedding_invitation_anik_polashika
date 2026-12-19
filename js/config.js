@@ -125,8 +125,8 @@ window.WEDDING = {
   },
 
   blessing: {
-    title: 'আপনার অপেক্ষায় রইলাম',
-    text: 'আপনার উপস্থিতি ও আশীর্বাদ আমাদের এই বিশেষ দিনটিকে আরও স্মরণীয় করে তুলবে। এই শুভ অনুষ্ঠানে আপনাকে সঙ্গে পাওয়ার অপেক্ষায় রইলাম।',
+    title: 'আপনার ও আপনার পরিবারের অপেক্ষায় রইলাম',
+    text: 'আপনার উপস্থিতি ও আশীর্বাদ আমাদের এই দিনটিকে স্মরণীয় করে তুলবে। আপনাকে সঙ্গে পাওয়ার অপেক্ষায় রইলাম।',
     // Photo of the couple shown on the last page (leave empty to show the folk drawing instead).
     photo: 'assets/photos/couple.jpg',
     photoAlt: '',
