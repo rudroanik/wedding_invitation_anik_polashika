@@ -905,3 +905,13 @@ html,body{height:100%;overflow:hidden;scroll-behavior:auto}
 .close .close__names::after{display:none}
 .close .close__and{width:1.1em;height:1.1em;font-size:.55em;box-shadow:0 0 0 1.5px #8e1712,0 0 0 3px #e3c27a}
 .close .close__text{max-width:none;width:100%;font-size:clamp(11.5px,3.45vw,17px);line-height:1.7;text-wrap:balance}
+
+/* scroll hint above the bottom nav */
+.shint{position:fixed;left:50%;bottom:calc(var(--navh) + var(--safe-b) + 10px);z-index:29;translate:-50% 0;display:flex;align-items:center;gap:6px;padding:7px 14px 7px 16px;border:1.5px solid #e3c27a;border-radius:999px;background:rgba(58,14,12,.88);color:#f6e6b4;font:500 14px/1.2 var(--text);box-shadow:0 6px 16px rgba(0,0,0,.35);cursor:pointer}
+.shint[hidden]{display:none}
+.shint svg{animation:shintBob 1.4s ease-in-out infinite}
+@keyframes shintBob{0%,100%{translate:0 -2px}50%{translate:0 3px}}
+/* quieter scroll hint: just a small bobbing chevron, no label */
+.shint{padding:0;width:34px;height:34px;justify-content:center;gap:0;border:1px solid rgba(227,194,122,.7);background:rgba(58,14,12,.55);box-shadow:0 3px 10px rgba(0,0,0,.25);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.shint span{display:none}
+.shint svg{width:18px;height:18px}

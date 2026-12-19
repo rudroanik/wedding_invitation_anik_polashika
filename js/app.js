@@ -569,11 +569,19 @@
     nextBtn.style.visibility = pg === pages.length - 1 ? 'hidden' : '';
   }
   // The previous / next bar stays fixed at the bottom on every page after the opening scene.
+  const shint = $('#shint');
   function checkEnd() {
     const on = opened && pg > 0;
     nav.classList.toggle('is-up', on);
     html.classList.toggle('nav-on', on);
+    // "scroll down" hint while the page has more below the fold
+    const cur = pages[pg];
+    const more = !!cur && opened && pg > 0 && welcome.hidden && cur.scrollHeight - cur.clientHeight > 40 && cur.scrollTop + cur.clientHeight < cur.scrollHeight - 40;
+    shint.hidden = !more;
   }
+  shint.addEventListener('click', () => { const cur = pages[pg]; cur.scrollTo({ top: cur.scrollTop + cur.clientHeight * .7, behavior: 'smooth' }); });
+  addEventListener('load', () => setTimeout(checkEnd, 1500));
+  setInterval(checkEnd, 1200);
   pages.forEach((p) => p.addEventListener('scroll', checkEnd, { passive: true }));
   addEventListener('resize', checkEnd);
   // Janala: the portrait shutters swing open one after another when the couple page appears; tap a portrait to replay.
@@ -688,6 +696,7 @@
     to.scrollTop = 0;
     from.classList.remove('is-active');
     to.classList.add('is-active');
+    to.scrollTop = 0; from.scrollTop = 0; requestAnimationFrame(() => { to.scrollTop = 0; });
     pg = i; paint(); reveal(to, true); checkEnd();
     $('#pageStatus').textContent = nameOf(to);
     try { history.replaceState(null, '', '#' + to.id); } catch (_) {}
@@ -793,7 +802,7 @@
     nav.hidden = false;
     paint(); checkEnd();
     if (hasMusic) { musicBtn.hidden = false; if (!instant) playMusic(); }
-    if (!instant) { burst($('[data-petals]', gate)); flowerRain(); }
+    if (!instant) { burst($('[data-petals]', gate)); flowerRain(); fireworks.start(8000); }
     swagHosts.forEach(buildSwags);
     if (!instant) setTimeout(showWelcome, reduced ? 0 : 900);
   }
