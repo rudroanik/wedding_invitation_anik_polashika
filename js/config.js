@@ -52,7 +52,7 @@ window.WEDDING = {
     home: 'সাহা পাড়া, মধুপুর, টাঙ্গাইল',
     intro: '',
     photo: 'assets/photos/bride.jpg',
-    photoZoom: 1.65, photoOrigin: '47% 30%',
+    photoZoom: 1.6, photoOrigin: '47% 36%',
   },
 
   couple: {
@@ -87,7 +87,7 @@ window.WEDDING = {
         theme: 'ghot',
         image: 'assets/Gemini_Generated_Image_4b93e76fa70cb4e4.jpeg',
         title: 'শুভ বিবাহ',
-        subtitle: 'বিয়ের মূল অনুষ্ঠান',
+        subtitle: 'বিয়ে',
         date: '১১ ফেব্রুয়ারি ২০২৭',
         weekday: 'বৃহস্পতিবার',
         time: 'সন্ধ্যা ০৫:৫৬-০৯:৪৬ (লগ্ন অনুযায়ী)', // e.g. 'সন্ধ্যা ৭:০০ (লগ্ন অনুযায়ী)'
@@ -100,10 +100,10 @@ window.WEDDING = {
         id: 'bouvat',
         theme: 'lotus',
         title: 'শুভ বিবাহোত্তর সংবর্ধনা',
-        subtitle: 'বৌভাত ও প্রীতিভোজ',
-        date: '', // e.g. '১২ ফেব্রুয়ারি ২০২৭'
-        weekday: '',
-        time: '',
+        subtitle: 'বৌভাত',
+        date: '১৪ ফেব্রুয়ারি ২০২৭', // e.g. '১২ ফেব্রুয়ারি ২০২৭'
+        weekday: 'রবিবার',
+        time: 'দুপুর ০১:৩০',
         venue: 'বরের বাড়ি',
         address: 'ছোট চাঁদপুর, নজিপুর পৌরসভা, পত্নীতলা, নওগাঁ',
         rituals: 'নবদম্পতির সঙ্গে প্রীতিভোজ ও শুভেচ্ছা বিনিময়',

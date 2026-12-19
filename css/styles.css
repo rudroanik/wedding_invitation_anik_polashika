@@ -816,3 +816,38 @@ html,body{height:100%;overflow:hidden;scroll-behavior:auto}
 .letter .inv__ban{margin-bottom:2px}
 .inv{padding-top:clamp(26px,4.4svh,40px)}
 .inv .inv__greet{margin-top:clamp(14px,2.4svh,22px)}
+
+/* family portrait, bottom centre of the message card */
+.inv__family{display:block;width:min(86%,330px);height:auto;margin:clamp(6px,1.4svh,12px) auto 0;position:relative;z-index:2;filter:drop-shadow(0 4px 6px rgba(90,10,20,.25))}
+/* sit between the two kola gach */
+.inv__family{width:min(calc(100% + 2 * clamp(26px,9vw,46px) - 150px),270px);margin:clamp(4px,1svh,8px) auto calc(-4px - clamp(70px,17vw,96px))}
+/* trees raised, shorter card */
+.letter>.tree--s{bottom:clamp(40px,11svh,90px)}
+.inv{--pb:clamp(30px,8vw,44px);padding-bottom:var(--pb);padding-top:clamp(6px,1svh,10px)}
+.inv__family{width:min(calc(100% + 2 * clamp(26px,9vw,46px) - 150px),240px);margin:2px auto calc(-4px - var(--pb))}
+.inv__bless{margin-top:4px}.inv__wish{margin-top:4px}.inv__close{margin-top:2px}
+/* trees and people share one baseline */
+.letter{--base:14px}
+.letter>.tree--s{bottom:var(--base)}
+.inv__family{margin-bottom:calc(var(--base) - var(--pb))}
+.inv{padding-top:clamp(16px,3svh,26px)}
+.inv__close{margin-top:clamp(12px,2.4svh,20px)}
+/* ───── header: open, gold-ruled title instead of the red box ───── */
+.letter .inv__ban{padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:var(--mar);gap:clamp(8px,3vw,16px);margin-top:0;align-self:stretch}
+.letter .inv__ban span{flex:1;min-width:0}
+.letter .inv__ban small{display:flex;align-items:center;gap:10px;width:100%;justify-content:center;font-size:calc(var(--u) * 3.9);color:var(--mar-d);letter-spacing:.03em}
+.letter .inv__ban small::before,.letter .inv__ban small::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gld))}
+.letter .inv__ban small::after{background:linear-gradient(270deg,transparent,var(--gld))}
+.letter .inv__ban b{margin-top:2px;font-size:calc(var(--u) * 11);line-height:1.15;color:var(--mar);background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:currentColor;filter:none;text-shadow:0 1px 0 rgba(255,255,255,.8),0 2px 3px rgba(125,10,31,.25)}
+.letter .inv__ban b::after{content:"";display:block;width:46%;height:7px;margin:3px auto 0;background:radial-gradient(circle,var(--gld) 0 2.4px,transparent 3px) center/7px 7px no-repeat,linear-gradient(90deg,transparent,var(--gld) 30%,var(--gld) 70%,transparent) center/100% 1px no-repeat}
+.letter .inv__ban .inv__fl{width:clamp(18px,5.4vw,26px);color:var(--mar);opacity:.85}
+.letter .inv__ban .inv__fl{display:none}
+/* kalka motif above the title */
+.letter .inv__ban{padding-top:0}
+.inv__kks{display:flex;align-items:flex-end;justify-content:center;gap:clamp(10px,4vw,18px);margin-bottom:2px}
+.inv__kk{width:clamp(22px,7vw,30px);height:auto;color:var(--gld);--alp-dot:var(--mar)}
+.inv__kk--s{width:clamp(15px,4.8vw,21px);opacity:.9;rotate:-14deg}
+.inv__kk--s.inv__kk--m{scale:-1 1}
+.letter .inv__ban::before{display:none}
+.inv__kks{display:none}
+.inv__orn{display:block;width:clamp(120px,40vw,170px);height:auto;margin:0 auto 2px;color:var(--gld);--alp-dot:var(--mar)}

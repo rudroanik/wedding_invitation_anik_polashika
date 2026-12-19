@@ -96,7 +96,9 @@
     const M = W.message, b = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
     const hr = '<div class="inv__hr" aria-hidden="true"><i></i></div>';
     const side = '<svg class="inv__fl" viewBox="0 0 40 60" aria-hidden="true"><use href="#kalka"/></svg>';
+    const kk = (c) => `<svg class="inv__kk ${c}" viewBox="0 0 40 60" aria-hidden="true"><use href="#kalka"/></svg>`;
     $('#msgBody').innerHTML = `
+      <svg class="inv__orn" viewBox="0 0 180 40" aria-hidden="true"><use href="#orn"/></svg>
       <h2 class="inv__ban" id="msgT">${side}<span><small>${esc(M.titleSmall)}</small><b>${esc(M.titleBig)}</b></span>${side}</h2>
       <p class="inv__greet">${esc(M.greeting)}</p>${hr}
       <p class="inv__t">${esc(M.lead)}</p>
@@ -107,7 +109,8 @@
       <p class="inv__bless">${esc(M.blessing)}</p>
       <p class="inv__wish">${side}<span>${esc(M.wish)}</span>${side}</p>
       <p class="inv__close">${esc(M.closing)}</p>${hr}
-      <p class="inv__sign">${esc(M.signature)}</p>`;
+      <p class="inv__sign">${esc(M.signature)}</p>
+      <img class="inv__family" src="assets/family.webp" alt="" width="900" height="617" decoding="async">`;
   }
 
   /* ───── Events ───── */
@@ -327,7 +330,7 @@
         </svg>
       </div>
       <div class="place__body">
-        <p class="place__kind">${esc(e.title)}</p>
+        <p class="place__kind">${esc(e.subtitle)}</p>
         <h3>${esc(e.venue)}</h3>
         <p class="place__addr">${esc(e.address)}</p>
         <div class="place__map"><i class="pm__c pm__c--tl"></i><i class="pm__c pm__c--tr"></i><i class="pm__c pm__c--bl"></i><i class="pm__c pm__c--br"></i><iframe title="${esc(e.venue)} — মানচিত্র" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=${mapQ(e.mapQuery)}&z=${W.location.zoom}&output=embed"></iframe><span class="pm__vig" aria-hidden="true"></span><span class="pm__pin" aria-hidden="true"><svg viewBox="-20 -44 40 52"><path d="M0 6C-12 -10 -17 -18 -17 -26A17 17 0 0 1 17 -26C17 -18 12 -10 0 6Z" fill="#d6342c" stroke="#fffaf0" stroke-width="2.4" stroke-linejoin="round"/><circle cy="-26" r="6.5" fill="#fffaf0"/><circle cy="-26" r="2.8" fill="#b3141f"/></svg></span><svg class="pm__compass" viewBox="-20 -20 40 40" aria-hidden="true"><circle r="18" fill="#fbf3e3" stroke="#7d2e22" stroke-width="2"/><path d="M0 -13L4 0L0 13L-4 0Z" fill="#c9291f"/><path d="M0 -13L4 0H-4Z" fill="#7d2e22"/><circle r="2" fill="#e3c27a" stroke="#7d2e22" stroke-width=".8"/></svg></div>
